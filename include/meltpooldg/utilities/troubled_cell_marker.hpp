@@ -4,6 +4,8 @@
 #include <deal.II/base/tensor.h>
 #include <deal.II/base/vectorization.h>
 
+#include <deal.II/dofs/dof_handler.h>
+
 #include <deal.II/lac/la_parallel_vector.h>
 
 #include <meltpooldg/utilities/limiter_data.hpp>
@@ -61,16 +63,26 @@ namespace MeltPoolDG
      * satisfies the physical admissibility check in all subcells and the numerical admissibility
      * check with respect to the old solution (see CellwiseNumericalAdmissibility).
      *
+     * A cell for which @p is_excluded_cell returns true is never marked, even if the candidate is
+     * not admissible in it. The admissibility checks are still applied to such a cell, so
+     * physically_admissible_cell_vector() and numerically_admissible_cell_vector() report their
+     * results for it.
+     *
      * @param subcell_matrix_free Subcell data used to evaluate the solutions on the subcells. Must
      * be the same as passed to reinit().
      * @param candidate Candidate solution to be checked. Only its locally owned values are used.
      * @param old_solution Solution from which the bounds of the numerical admissibility check are
      * computed.
+     * @param is_excluded_cell Function returning for a locally owned cell whether it must not be
+     * marked. The cell iterator refers to the DoFHandler of @p subcell_matrix_free. If the function
+     * is empty, no cell is excluded.
      */
     void
     mark(const SubcellMatrixFree<dim, number> &subcell_matrix_free,
          const VectorType                     &candidate,
-         const VectorType                     &old_solution);
+         const VectorType                     &old_solution,
+         const std::function<bool(const typename dealii::DoFHandler<dim>::cell_iterator &)>
+           &is_excluded_cell = {});
 
 
     /**

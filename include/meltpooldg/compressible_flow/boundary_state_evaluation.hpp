@@ -87,6 +87,8 @@ namespace MeltPoolDG::CompressibleFlow
   template <int dim, typename number, int n_species>
   class BoundaryStateEvaluation
   {
+    using VectorizedArrayType = dealii::VectorizedArray<number>;
+
   public:
     /**
      * @brief Constructor. Allocates the buffers for @p n_points boundary points per batch.
@@ -140,6 +142,10 @@ namespace MeltPoolDG::CompressibleFlow
      *
      * This overload is used if no FEFaceIntegrator object is available. The lanes of the batch may
      * lie on different boundaries or have an inner neighbor, see the class documentation.
+     *
+     * This overload has no data of the whole face, so it does not support boundaries that need
+     * such data, see BoundaryConditions::needs_face_data(). If a lane with a valid boundary id lies
+     * on such a boundary, an exception is thrown.
      *
      * @tparam ReadView The view type built on the interior state at each boundary point, see
      * IsBoundaryStateView. The default is the view used by the compressible flow solver.
@@ -401,6 +407,35 @@ namespace MeltPoolDG::CompressibleFlow
                    const MaterialPhaseData<number>                               &material,
                    const dealii::EvaluationFlags::EvaluationFlags                 evaluation_flags,
                    const bool use_mirror_principle);
+
+    /**
+     * @brief Compute the exterior state at the quadrature points of a batch of non-reflecting
+     * outflow faces.
+     *
+     * The exterior state follows from the static-pressure outlet of the polynomial-correction NSCBC
+     * of [1], extended to multiple species. Unlike in [1], the mean Mach number \f$\overline{M}\f$
+     * is averaged over each boundary face instead of the whole boundary, so no global communication
+     * is needed.
+     *
+     * The exterior state requires a nodal element with its nodes at the Gauss-Lobatto points,
+     * N + 1 quadrature points per direction, and axis-aligned rectangular or cuboid cells at the
+     * boundary whose reference axes point along the coordinate axes with the same index.
+     *
+     * [1] Shehadi and van der Weide (2024), "A polynomial-correction Navier-Stokes characteristic
+     * boundary condition", Computer Physics Communications 303, 109194,
+     * https://doi.org/10.1016/j.cpc.2024.109194
+     *
+     * @param phi_m The evaluator of the interior side, as in evaluate().
+     * @param material The material data passed to the views.
+     * @param evaluation_flags EvaluationFlags::values or EvaluationFlags::values |
+     * EvaluationFlags::gradients.
+     */
+    template <typename ReadView>
+    void
+    evaluate_non_reflecting_outflow(
+      const FEFaceIntegrator<dim, n_conserved_variables<dim, n_species>, number> &phi_m,
+      const MaterialPhaseData<number>                                            &material,
+      const dealii::EvaluationFlags::EvaluationFlags                              evaluation_flags);
 
     /// A reference to the storage of the boundary conditions, from which the evaluator takes the
     /// boundary types and functions.
