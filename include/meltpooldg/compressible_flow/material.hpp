@@ -21,7 +21,7 @@ namespace MeltPoolDG::CompressibleFlow
 
   /// Enumeration for the currently supported gaseous species templates. These templates provide
   /// predefined material parameters for specific gaseous species.
-  BETTER_ENUM(GaseousSpeciesTemplate, char, none, ss316l, argon);
+  BETTER_ENUM(GaseousSpeciesTemplate, char, none, ss316l, argon, helium);
 
   /**
    * @brief Collection of parameters related to the equation of state for a compressible or nearly
