@@ -73,4 +73,32 @@ namespace MeltPoolDG::CompressibleFlow
 
     const std::string name = "Argon";
   };
+
+
+  /**
+   * Template for the properties of Helium gas. The properties are taken from the following
+   * resource:
+   *
+   * Li et al. (2025), "Effects of gas composition and pressure level on powder spattering and
+   * denudation in laser powder bed fusion"
+   */
+  template <typename number>
+  struct HeliumTemplate
+  {
+    const number specific_isobaric_heat = 5193.0;
+
+    const number specific_isochoric_heat = 3115.8;
+
+    const number dynamic_viscosity = 1.98e-5;
+
+    const number gamma = 5. / 3.;
+
+    const number specific_gas_constant = 2077.2;
+
+    const number thermal_conductivity = 15.531e-2;
+
+    const number molar_mass = 0.00400274;
+
+    const std::string name = "Helium";
+  };
 } // namespace MeltPoolDG::CompressibleFlow

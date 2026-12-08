@@ -188,6 +188,11 @@ MeltPoolDG::CompressibleFlow::MaterialSpeciesData<number>::post(const bool      
               set_species_template(argon);
               break;
             }
+            case GaseousSpeciesTemplate::helium: {
+              const HeliumTemplate<number> helium;
+              set_species_template(helium);
+              break;
+            }
           case GaseousSpeciesTemplate::none:
             break;
         }
