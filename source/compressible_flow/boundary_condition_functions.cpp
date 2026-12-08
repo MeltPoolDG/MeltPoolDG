@@ -10,6 +10,47 @@
 
 namespace MeltPoolDG::CompressibleFlow
 {
+  template <typename number>
+  number
+  ramp_up_scaling(const number duration, const RampUpType type, const number time)
+  {
+    if (time > duration or duration == 0. or type == RampUpType::none)
+      return 1.;
+
+    switch (type)
+      {
+        case RampUpType::linear:
+          return time / duration;
+          break;
+        case RampUpType::exponential:
+          return (std::exp(time / duration) - 1) / (std::numbers::e - 1);
+          break;
+        case RampUpType::cosine:
+          return 0.5 * (1 - std::cos(std::numbers::pi * time / duration));
+          break;
+        default:
+          AssertThrow(false, dealii::ExcInternalError());
+      }
+  }
+
+  template <typename number>
+  number
+  free_jet_profile_scaling(const FreeJetProfile profile, const number relative_distance)
+  {
+    switch (profile)
+      {
+        case FreeJetProfile::continuous:
+          return std::cos(relative_distance * 0.5 * std::numbers::pi);
+        case FreeJetProfile::constant:
+          return 1.;
+        case FreeJetProfile::smooth:
+          return dealii::Utilities::fixed_power<2>(
+            std::cos(relative_distance * 0.5 * std::numbers::pi));
+        default:
+          AssertThrow(false, dealii::ExcMessage("Unknown free jet profile!"));
+      }
+  }
+
   template <int dim, typename number>
   ConservativeVariablesFunction<dim, number>::ConservativeVariablesFunction(
     const number                                         initial_time,
@@ -94,31 +135,11 @@ namespace MeltPoolDG::CompressibleFlow
   ConservativeVariablesFunction<dim, number>::value(const dealii::Point<dim, number> &loc,
                                                     const unsigned int component) const
   {
-    const auto ramp_up_scaling = [&](const RampUpParameters param) -> number {
-      if (this->get_time() > param.duration or param.duration == 0. or
-          param.type == RampUpType::none)
-        return 1.;
-
-      switch (param.type)
-        {
-          case RampUpType::linear:
-            return this->get_time() / param.duration;
-            break;
-          case RampUpType::exponential:
-            return (std::exp(this->get_time() / param.duration) - 1) / (std::numbers::e - 1);
-            break;
-          case RampUpType::cosine:
-            return 0.5 * (1 - std::cos(std::numbers::pi * this->get_time() / param.duration));
-            break;
-          default:
-            AssertThrow(false, dealii::ExcInternalError());
-        }
-    };
-
     const auto compute_conserved_energy = [&](const dealii::Point<dim, number> &loc) -> number {
       dealii::Vector<number> velocity_vec(dim);
       velocity->vector_value(loc, velocity_vec);
-      velocity_vec *= ramp_up_scaling(velocity_ramp_up);
+      velocity_vec *=
+        ramp_up_scaling(velocity_ramp_up.duration, velocity_ramp_up.type, this->get_time());
       return density->value(loc, 0) * (inner_energy->value(loc, 0) + 0.5 * velocity_vec.norm_sqr());
     };
 
@@ -126,7 +147,7 @@ namespace MeltPoolDG::CompressibleFlow
       return density->value(loc, 0);
     else if (component > 0 and component <= dim)
       return density->value(loc, 0) * velocity->value(loc, component - 1) *
-             ramp_up_scaling(velocity_ramp_up);
+             ramp_up_scaling(velocity_ramp_up.duration, velocity_ramp_up.type, this->get_time());
     else if (component == dim + 1)
       return compute_conserved_energy(loc);
     else if (component < this->n_components)
@@ -171,31 +192,9 @@ namespace MeltPoolDG::CompressibleFlow
     else if (component == dim - 1)
       {
         // in free jet area
-        number velocity;
-        switch (free_jet_profile)
-          {
-              case FreeJetProfile::continuous: {
-                velocity =
-                  peak_inflow_velocity * std::cos(free_jet_center.distance(location) /
-                                                  free_jet_radius * 0.5 * std::numbers::pi);
-                break;
-              }
-              case FreeJetProfile::constant: {
-                velocity = peak_inflow_velocity;
-                break;
-              }
-              case FreeJetProfile::smooth: {
-                velocity =
-                  peak_inflow_velocity *
-                  dealii::Utilities::fixed_power<2>(std::cos(
-                    free_jet_center.distance(location) / free_jet_radius * 0.5 * std::numbers::pi));
-                break;
-              }
-              default: {
-                AssertThrow(false, dealii::ExcMessage("Unknown free jet profile!"));
-              }
-          }
-        return velocity;
+        return peak_inflow_velocity *
+               free_jet_profile_scaling(free_jet_profile,
+                                        free_jet_center.distance(location) / free_jet_radius);
       }
     else
       return 0.;
@@ -312,6 +311,17 @@ namespace MeltPoolDG::CompressibleFlow
   }
 
 } // namespace MeltPoolDG::CompressibleFlow
+
+template double
+MeltPoolDG::CompressibleFlow::ramp_up_scaling<double>(
+  const double,
+  const MeltPoolDG::CompressibleFlow::RampUpType,
+  const double);
+
+template double
+MeltPoolDG::CompressibleFlow::free_jet_profile_scaling<double>(
+  const MeltPoolDG::CompressibleFlow::FreeJetProfile,
+  const double);
 
 template class MeltPoolDG::CompressibleFlow::ConservativeVariablesFunction<1, double>;
 template class MeltPoolDG::CompressibleFlow::ConservativeVariablesFunction<2, double>;
