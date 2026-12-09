@@ -50,6 +50,46 @@ namespace MeltPoolDG::LevelSet
 
   template <typename number>
   void
+  ReinitializationGeometricProjectionData<number>::add_parameters(dealii::ParameterHandler &prm)
+  {
+    prm.enter_subsection("geometric projection");
+    {
+      prm.add_parameter("max newton iterations",
+                        max_newton_iterations,
+                        "Maximum number of Newton iterations of the closest-point search per cut "
+                        "cell.",
+                        dealii::Patterns::Integer(1));
+      prm.add_parameter("newton tolerance",
+                        newton_tolerance,
+                        "Tolerance of the Newton update of the closest point in unit coordinates "
+                        "of the cell, i.e., relative to the cell size.",
+                        dealii::Patterns::Double(0., std::numeric_limits<number>::max()));
+    }
+    prm.leave_subsection();
+  }
+
+  template <typename number>
+  void
+  ReinitializationGeometricProjectionData<number>::check_input_parameters(
+    const FiniteElementData        &fe,
+    const LinearSolverData<number> &linear_solver) const
+  {
+    AssertThrow(fe.type == FiniteElementType::FE_Q,
+                dealii::ExcMessage("The geometric projection reinitialization is only "
+                                   "implemented for FE_Q elements."));
+    AssertThrow(linear_solver.do_matrix_free,
+                dealii::ExcMessage("The geometric projection reinitialization is only "
+                                   "implemented matrix-free."));
+    AssertThrow(linear_solver.preconditioner_type == PreconditionerType::Identity,
+                dealii::ExcMessage("The geometric projection reinitialization is only "
+                                   "implemented without preconditioner."));
+    AssertThrow(newton_tolerance > 0.,
+                dealii::ExcMessage("The Newton tolerance of the geometric projection "
+                                   "reinitialization must be larger than zero."));
+  }
+
+  template <typename number>
+  void
   ReinitializationHyperbolicData<number>::add_parameters(dealii::ParameterHandler &prm)
   {
     prm.enter_subsection("hyperbolic");
@@ -282,6 +322,7 @@ namespace MeltPoolDG::LevelSet
 
       elliptic.add_parameters(prm);
       geometric.add_parameters(prm);
+      geometric_projection.add_parameters(prm);
       hyperbolic.add_parameters(prm);
     }
     prm.leave_subsection();
@@ -310,6 +351,7 @@ namespace MeltPoolDG::LevelSet
   }
 
   template struct ReinitializationEllipticData<double>;
+  template struct ReinitializationGeometricProjectionData<double>;
   template struct ReinitializationHyperbolicData<double>;
   template struct ReinitializationData<double>;
 } // namespace MeltPoolDG::LevelSet
