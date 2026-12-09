@@ -19,6 +19,23 @@ namespace MeltPoolDG::CompressibleFlow
   BETTER_ENUM(RampUpType, char, none, linear, exponential, cosine);
 
   /**
+   * @brief Computes the factor by which a quantity is scaled during a ramp-up.
+   *
+   * The factor rises from zero at time zero to one at the end of the ramp-up, following the
+   * function selected by @p type, and stays one afterwards. Without a ramp-up, i.e., for a
+   * @p duration of zero or the type 'none', the factor is always one.
+   *
+   * @param duration Duration of the ramp-up, starting at time zero.
+   * @param type Type of the ramp-up function.
+   * @param time Time at which the factor is evaluated.
+   *
+   * @return The ramp-up factor at @p time.
+   */
+  template <typename number>
+  number
+  ramp_up_scaling(const number duration, const RampUpType type, const number time);
+
+  /**
    * A function class that computes the conservative variable values for the
    * compressible Navier–Stokes equations based on provided functions for the primitive variables:
    * density, velocity, specific inner energy and species mass fractions.
@@ -174,6 +191,23 @@ namespace MeltPoolDG::CompressibleFlow
    *   edge and thus transitions smoothly (C^1-continuous) into the surrounding wall
    */
   BETTER_ENUM(FreeJetProfile, char, continuous, constant, smooth)
+
+  /**
+   * @brief Computes the factor by which the peak value of a free jet is scaled at a given distance
+   * from the jet center.
+   *
+   * The factor follows the profile selected by @p profile, see FreeJetProfile. It is one at the jet
+   * center and, for the profiles 'continuous' and 'smooth', drops to zero at the jet edge.
+   *
+   * @param profile Type of the free jet profile.
+   * @param relative_distance Distance from the jet center divided by the jet radius. It is expected
+   * to lie in [0, 1], i.e., inside the jet hole.
+   *
+   * @return The profile factor at @p relative_distance.
+   */
+  template <typename number>
+  number
+  free_jet_profile_scaling(const FreeJetProfile profile, const number relative_distance);
 
   /**
    * A function class that computes the velocity field for a free jet inflow boundary condition. The

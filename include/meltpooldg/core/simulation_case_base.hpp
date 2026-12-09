@@ -72,6 +72,7 @@ namespace MeltPoolDG
     create()
     {
       parse_simulation_specific_parameters();
+      post_case_specific_parameters();
       create_spatial_discretization();
       AssertThrow(
         this->triangulation,
@@ -287,6 +288,19 @@ namespace MeltPoolDG
       return false;
       // default: do nothing
     }
+
+    /**
+     * @brief Post-process the simulation-specific parameters.
+     *
+     * This function is called once by create(), after the parameters added in
+     * add_case_specific_parameters() have been read from the parameter file and before
+     * create_spatial_discretization() is called. The general parameters of the application are
+     * already post-processed at this point. Derived classes can override this function to compute
+     * quantities derived from the simulation-specific parameters and to check their validity.
+     */
+    virtual void
+    post_case_specific_parameters()
+    {}
 
     /**
      * Attaches a field function with a specified type and operation name.
