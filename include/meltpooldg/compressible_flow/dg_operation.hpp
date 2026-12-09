@@ -255,6 +255,17 @@ namespace MeltPoolDG::CompressibleFlow
     compute_minimum_density() const;
 
     /**
+     * @brief Return whether the troubled cell marker must not mark @p cell. This is the case if the
+     * cell has a face at a boundary whose boundary condition needs the data of the whole boundary
+     * face, because the finite volume subcell limiter does not support such boundaries.
+     *
+     * @param cell The locally owned cell of interest.
+     */
+    bool
+    is_excluded_from_troubled_cell_marking(
+      const typename dealii::DoFHandler<dim>::cell_iterator &cell) const;
+
+    /**
      * Set up the operator based on the time integration scheme.
      *
      * @param flow_scratch_data Scratch data for the compressible flow.

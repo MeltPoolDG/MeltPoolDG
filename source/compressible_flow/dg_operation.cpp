@@ -32,6 +32,7 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
+#include <functional>
 #include <iomanip>
 #include <limits>
 #include <numeric>
@@ -178,7 +179,12 @@ namespace MeltPoolDG::CompressibleFlow
                       ScopedName         scope_marker("troubled_cell_marker");
                       TimerOutput::Scope t(flow_scratch_data.scratch_data.get_timer(),
                                            scope_marker);
-                      troubled_cell_marker.mark(*flow_scratch_data.subcell_matrix_free, dst, src);
+                      troubled_cell_marker.mark(
+                        *flow_scratch_data.subcell_matrix_free,
+                        dst,
+                        src,
+                        std::bind_front(&DGOperation::is_excluded_from_troubled_cell_marking,
+                                        this));
                     }
                     if (troubled_cell_monitor)
                       troubled_cell_monitor->add_info(
@@ -683,6 +689,18 @@ namespace MeltPoolDG::CompressibleFlow
       dealii::Utilities::MPI::min(min_density, flow_scratch_data.scratch_data.get_mpi_comm());
 
     return min_density;
+  }
+
+  template <int dim, typename number, int n_species>
+  bool
+  DGOperation<dim, number, n_species>::is_excluded_from_troubled_cell_marking(
+    const typename DoFHandler<dim>::cell_iterator &cell) const
+  {
+    for (const unsigned int face_no : cell->face_indices())
+      if (cell->at_boundary(face_no) and not cell->has_periodic_neighbor(face_no) and
+          flow_scratch_data.boundary_conditions.needs_face_data(cell->face(face_no)->boundary_id()))
+        return true;
+    return false;
   }
 
   template <int dim, typename number, int n_species>
