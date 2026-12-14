@@ -10,6 +10,7 @@
 #include <deal.II/matrix_free/matrix_free.h>
 
 #include <meltpooldg/compressible_flow/data_types.hpp>
+#include <meltpooldg/compressible_flow/state_views_n_species.hpp>
 #include <meltpooldg/compressible_flow/utils.hpp>
 #include <meltpooldg/fluid_structure_interaction/brinkman_penalization_data.hpp>
 #include <meltpooldg/fluid_structure_interaction/fluid_structure_interaction_util.hpp>
@@ -20,7 +21,11 @@
 
 namespace MeltPoolDG
 {
-  template <int dim, typename number, typename ObstacleType>
+  /**
+   * Computation of the force and torque that the fluid exerts on the obstacles based on the
+   * Brinkman penalization.
+   */
+  template <int dim, typename number, typename ObstacleType, int n_species = 1>
   struct BrinkmanObstacleForce
   {
     using VectorType = dealii::LinearAlgebra::distributed::Vector<number>;
@@ -75,12 +80,17 @@ namespace MeltPoolDG
    * - \f(\rho_f\f) is the local fluid density,
    * - \f(\mathbf{u}_s\f) is the local obstacle velocity,
    * - \f(\mathbf{m}_f\f) is the current fluid momentum.
+   *
+   * For multiple species, \f(\rho_f\f) is the density of the mixture.
+   *
+   * @tparam n_species Number of species of the compressible flow solver.
    */
-  template <int dim, typename number, typename ObstacleType>
+  template <int dim, typename number, typename ObstacleType, int n_species = 1>
   struct BrinkmanPenalizationResidualContribution final
-    : public CompressibleFlow::ExternalFlowForce<dim, number>
+    : public CompressibleFlow::ExternalFlowForce<dim, number, n_species>
   {
-    using CompressibleVariablesType   = CompressibleFlow::ConservedVariablesType<dim, number>;
+    using CompressibleVariablesType =
+      CompressibleFlow::ConservedVariablesType<dim, number, n_species>;
     using IncompressibleVariablesType = dealii::Tensor<1, dim, dealii::VectorizedArray<number>>;
 
   public:
@@ -115,8 +125,10 @@ namespace MeltPoolDG
     value(number                                                     time_step_size,
           const unsigned int                                         cell_batch_id,
           const dealii::Point<dim, dealii::VectorizedArray<number>> &q_point,
-          CompressibleFlow::DofStateView<dim, number, const CompressibleVariablesType> w_q,
-          CompressibleFlow::DofStateView<dim, number, CompressibleVariablesType> result) override;
+          CompressibleFlow::
+            NSpeciesDofStateView<dim, n_species, number, const CompressibleVariablesType> w_q,
+          CompressibleFlow::NSpeciesDofStateView<dim, n_species, number, CompressibleVariablesType>
+            result) override;
 
     /**
      * This function evaluates the Brinkman penalty term for the incompressible momentum balance

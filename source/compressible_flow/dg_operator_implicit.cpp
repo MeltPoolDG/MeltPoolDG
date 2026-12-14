@@ -225,7 +225,7 @@ namespace MeltPoolDG::CompressibleFlow
 
         for (const unsigned int q : phi.quadrature_point_indices())
           {
-            auto [value_q, grad_q] =
+            auto [result_q, grad_q] =
               rhs_cell_integral_kernel<dim, number, FECellIntegrator<dim, dim + 2, number>>(
                 phi,
                 q,
@@ -242,12 +242,13 @@ namespace MeltPoolDG::CompressibleFlow
                 phi.quadrature_point(q),
                 DofStateView<dim, number, const ConservedVariables>(phi.get_value(q),
                                                                     flow_scratch_data.material),
-                DofStateView<dim, number, ConservedVariables>(value_q, flow_scratch_data.material));
+                DofStateView<dim, number, ConservedVariables>(result_q,
+                                                              flow_scratch_data.material));
 
-            value_q -= 1. / current_time_step * (phi.get_value(q) - phi_old.get_value(q));
+            result_q -= 1. / current_time_step * (phi.get_value(q) - phi_old.get_value(q));
 
             phi.submit_gradient(grad_q, q);
-            phi.submit_value(value_q, q);
+            phi.submit_value(result_q, q);
           }
         phi.integrate_scatter(EvaluationFlags::values | EvaluationFlags::gradients, dst);
       }
