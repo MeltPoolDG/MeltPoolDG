@@ -48,6 +48,10 @@ namespace MeltPoolDG
         "solution transfer average values",
         solution_transfer_average_values,
         "Set this parameter to true to average the contribututions to the same DoF coming from different cells during solution transfer.");
+      prm.add_parameter(
+        "strategies",
+        strategies,
+        "List of comma separated AMR strategies that decide whether cells are refined or coarsened. A cell is flagged for refinement if any of the strategies flags it. Available options are 'indicator' and 'surface'.");
     }
     prm.leave_subsection();
   }
