@@ -83,12 +83,13 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::StokesLawFluidForce(
 {}
 
 template <int dim, typename number, typename ObstacleType>
-auto
+void
 MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
   const number,
   const unsigned int cell_batch_id,
   const dealii::Point<dim, dealii::VectorizedArray<number>> &,
-  const ConservedVariablesType &) -> ConservedVariablesType
+  CompressibleFlow::DofStateView<dim, number, const ConservedVariablesType>,
+  CompressibleFlow::DofStateView<dim, number, ConservedVariablesType> result)
 {
   std::vector<dealii::TriaIterator<dealii::CellAccessor<dim>>> cell_iterators =
     cells_in_cell_batch(matrix_free.mf, cell_batch_id);
@@ -139,10 +140,8 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
         }
     }
 
-  ConservedVariablesType fluid_force;
-  for (int d = 0; d < dim; ++d)
-    fluid_force[d + 1] = cell_penalty_force[d];
-  return fluid_force;
+  for (unsigned int d = 0; d < dim; ++d)
+    result.momentum(d) += cell_penalty_force[d];
 }
 
 template struct MeltPoolDG::

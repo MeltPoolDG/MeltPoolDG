@@ -107,14 +107,16 @@ namespace MeltPoolDG
      * @param time_step_size Current time step size.
      * @param cell_batch_id ID of the cell batch for which to compute the residual contribution.
      * @param q_point Coordinates at which the penalty term is to be evaluated.
-     * @param w_q Conserved variables evaluated at the given coordinates.
-     * @return The computed Brinkman penalty term at the specified points.
+     * @param w_q View of the conserved variables evaluated at the given coordinates.
+     * @param result View of the conserved variables to which the Brinkman penalty term at the
+     * specified points is added.
      */
-    CompressibleVariablesType
+    void
     value(number                                                     time_step_size,
           const unsigned int                                         cell_batch_id,
           const dealii::Point<dim, dealii::VectorizedArray<number>> &q_point,
-          const CompressibleVariablesType                           &w_q) override;
+          CompressibleFlow::DofStateView<dim, number, const CompressibleVariablesType> w_q,
+          CompressibleFlow::DofStateView<dim, number, CompressibleVariablesType> result) override;
 
     /**
      * This function evaluates the Brinkman penalty term for the incompressible momentum balance

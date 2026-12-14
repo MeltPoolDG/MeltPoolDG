@@ -23,6 +23,8 @@
 #include <deal.II/matrix_free/matrix_free.h>
 
 #include <meltpooldg/compressible_flow/data_types.hpp>
+#include <meltpooldg/compressible_flow/material.hpp>
+#include <meltpooldg/compressible_flow/state_views.hpp>
 #include <meltpooldg/fluid_structure_interaction/brinkman_penalization.hpp>
 #include <meltpooldg/fluid_structure_interaction/brinkman_penalization_data.hpp>
 #include <meltpooldg/particles/cell_batch_particle_cache.hpp>
@@ -42,6 +44,12 @@ using namespace MeltPoolDG;
 namespace
 {
   constexpr int dim = 2;
+
+  using state_view_type = CompressibleFlow::
+    DofStateView<dim, double, CompressibleFlow::ConservedVariablesType<dim, double>>;
+  using const_state_view_type = CompressibleFlow::
+    DofStateView<dim, double, const CompressibleFlow::ConservedVariablesType<dim, double>>;
+
 
   /**
    * Test fixture setting up a two-dimensional mesh of the unit square consisting of a single coarse
@@ -132,10 +140,21 @@ namespace
     point_in_upper_right_obstacle[0] = 0.7;
     point_in_upper_right_obstacle[1] = 0.8;
 
-    const CompressibleFlow::ConservedVariablesType<dim, double> penalty_in_lower_left_obstacle =
-      brinkman_contribution.value(0.1, 0, point_in_lower_left_obstacle, w_q);
-    const CompressibleFlow::ConservedVariablesType<dim, double> penalty_in_upper_right_obstacle =
-      brinkman_contribution.value(0.1, 0, point_in_upper_right_obstacle, w_q);
+    const CompressibleFlow::MaterialPhaseData<double> material{};
+
+    CompressibleFlow::ConservedVariablesType<dim, double> penalty_in_lower_left_obstacle;
+    brinkman_contribution.value(0.1,
+                                0,
+                                point_in_lower_left_obstacle,
+                                const_state_view_type(w_q, material),
+                                state_view_type(penalty_in_lower_left_obstacle, material));
+
+    CompressibleFlow::ConservedVariablesType<dim, double> penalty_in_upper_right_obstacle;
+    brinkman_contribution.value(0.1,
+                                0,
+                                point_in_upper_right_obstacle,
+                                const_state_view_type(w_q, material),
+                                state_view_type(penalty_in_upper_right_obstacle, material));
 
     // The expected penalty is f_m = 1 / permeability * (rho * u_s - m) and f_e = f_m * m / rho
     // with the obstacle velocity u_s.
@@ -170,8 +189,14 @@ namespace
     point_outside_obstacles[0] = 0.75;
     point_outside_obstacles[1] = 0.25;
 
-    const CompressibleFlow::ConservedVariablesType<dim, double> penalty =
-      brinkman_contribution.value(0.1, 0, point_outside_obstacles, w_q);
+    const CompressibleFlow::MaterialPhaseData<double> material{};
+
+    CompressibleFlow::ConservedVariablesType<dim, double> penalty;
+    brinkman_contribution.value(0.1,
+                                0,
+                                point_outside_obstacles,
+                                const_state_view_type(w_q, material),
+                                state_view_type(penalty, material));
 
     TestUtils::expect_near(penalty, CompressibleFlow::ConservedVariablesType<dim, double>(), 1e-12);
   }

@@ -137,18 +137,15 @@ MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>:
 }
 
 template <int dim, typename number, typename ObstacleType>
-auto
+void
 MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>::value(
   const number,
-  const unsigned int                                         cell_batch_id,
-  const dealii::Point<dim, dealii::VectorizedArray<number>> &q_point,
-  const CompressibleVariablesType                           &w_q) -> CompressibleVariablesType
+  const unsigned int                                                           cell_batch_id,
+  const dealii::Point<dim, dealii::VectorizedArray<number>>                   &q_point,
+  CompressibleFlow::DofStateView<dim, number, const CompressibleVariablesType> w_q,
+  CompressibleFlow::DofStateView<dim, number, CompressibleVariablesType>       result)
 {
   using VectorizedArrayType = dealii::VectorizedArray<number>;
-
-  dealii::Tensor<1, dim, VectorizedArrayType> fluid_momentum;
-  for (int d = 0; d < dim; ++d)
-    fluid_momentum[d] = w_q[d + 1];
 
   dealii::Tensor<1, dim, VectorizedArrayType> momentum_penalty;
   VectorizedArrayType                         energy_penalty = 0.;
@@ -161,16 +158,14 @@ MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>:
         brinkman_penalization_data.mask_function_type, q_point, particle);
       dealii::Tensor<1, dim, VectorizedArrayType> particle_momentum_penalty =
         mask / brinkman_penalization_data.permeability *
-        (fluid_momentum - w_q[0] * local_obstacle_velocity);
+        (w_q.momentum() - w_q.density() * local_obstacle_velocity);
       momentum_penalty -= particle_momentum_penalty;
-      energy_penalty -= particle_momentum_penalty * fluid_momentum / w_q[0];
+      energy_penalty -= particle_momentum_penalty * w_q.momentum() / w_q.density();
     }
 
-  CompressibleVariablesType fluid_force;
-  for (int d = 0; d < dim; ++d)
-    fluid_force[d + 1] = momentum_penalty[d];
-  fluid_force[dim + 1] = energy_penalty;
-  return fluid_force;
+  for (unsigned int d = 0; d < dim; ++d)
+    result.momentum(d) += momentum_penalty[d];
+  result.total_energy() += energy_penalty;
 }
 
 template <int dim, typename number, typename ObstacleType>
