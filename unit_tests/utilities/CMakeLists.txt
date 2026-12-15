@@ -15,6 +15,7 @@ mpdg_setup_mpi_unit_tests(
     N_MPI_PROCESSES
     4
     TEST_SOURCE_FILES
+    amr_info_01.cpp
     triangulation_utils.cpp
     numerical_admissibility_detection_01.cpp
     numerical_admissibility_detection_02.cpp
