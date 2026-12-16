@@ -23,6 +23,15 @@ namespace MeltPoolDG::Restart
     bool
     do_load() const;
 
+    /**
+     * @brief Return whether a restart file is due at the end of the current time step.
+     *
+     * With the time type simulation, a restart file is due if the current time step crossed a
+     * multiple of the write time step size, counted from the simulation time t = 0.
+     *
+     * With the time type real, a restart file is due if the write time step size in seconds of
+     * wall-clock time has passed since the last restart file.
+     */
     bool
     do_save() const;
 
@@ -38,15 +47,12 @@ namespace MeltPoolDG::Restart
     std::filesystem::path                              prefix;
     const TimeIntegration::TimeIterator<number>       &time;
     mutable number                                     last_written_time = 0.0;
-    std::chrono::time_point<std::chrono::system_clock> real_time_start;
+    std::chrono::time_point<std::chrono::steady_clock> real_time_start;
     std::vector<std::string>                           suffices = {"_tria",
                                                                    "_tria.info",
                                                                    "_tria_fixed.data",
                                                                    "_tria_variable.data",
                                                                    "_problem.restart"};
-
-    number
-    compute_current_time() const;
   };
 
   /***************************************************************************************

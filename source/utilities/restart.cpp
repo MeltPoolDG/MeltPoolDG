@@ -11,6 +11,7 @@
 
 #include <deal.II/numerics/solution_transfer.h>
 
+#include <cmath>
 #include <memory>
 
 
@@ -25,9 +26,8 @@ namespace MeltPoolDG::Restart
     , dir(fs::path(data.prefix).parent_path())
     , prefix(fs::path(data.prefix).filename())
     , time(time)
-    , real_time_start(std::chrono::system_clock::now())
+    , real_time_start(std::chrono::steady_clock::now())
   {
-    last_written_time = compute_current_time();
     if (not fs::exists(dir) and data.save)
       fs::create_directory(dir);
   }
@@ -46,14 +46,37 @@ namespace MeltPoolDG::Restart
     if (data.save < 0)
       return false;
 
-    const number current_time = compute_current_time();
+    if (data.time_type == TimeType::simulation)
+      {
+        // Use a stateless implementation, so that a continued run saves at the same time steps as
+        // the uninterrupted one.
+        const number tolerance = 1e-10;
+        const number n_intervals_old =
+          std::floor(time.get_old_time() / data.write_time_step_size + tolerance);
+        const number n_intervals_current =
+          std::floor(time.get_current_time() / data.write_time_step_size + tolerance);
+        return n_intervals_current > n_intervals_old;
+      }
+    else
+      {
+        // Each rank has its own clock, but writing a restart file is collective, so rank 0
+        // decides for all ranks.
+        bool do_output = false;
+        if (dealii::Utilities::MPI::this_mpi_process(MPI_COMM_WORLD) == 0)
+          {
+            const number current_time = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                          std::chrono::steady_clock::now() - real_time_start)
+                                          .count() /
+                                        1e9;
 
-    const bool do_output = current_time - last_written_time >= data.write_time_step_size;
+            do_output = current_time - last_written_time >= data.write_time_step_size;
 
-    if (do_output)
-      last_written_time = current_time;
+            if (do_output)
+              last_written_time = current_time;
+          }
 
-    return do_output;
+        return dealii::Utilities::MPI::broadcast(MPI_COMM_WORLD, do_output, 0);
+      }
   }
 
   template <typename number>
@@ -96,19 +119,6 @@ namespace MeltPoolDG::Restart
           }
       }
   }
-
-  template <typename number>
-  number
-  RestartMonitor<number>::compute_current_time() const
-  {
-    // note: we use nanoseconds to increase the precision of the real time in seconds
-    return data.time_type == TimeType::real ? std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                                std::chrono::system_clock::now() - real_time_start)
-                                                  .count() /
-                                                1e9 :
-                                              time.get_current_time();
-  }
-
 
   template <int dim, typename VectorType>
   void
