@@ -38,6 +38,9 @@ namespace MeltPoolDG::CutUtil
       const_cast<dealii::Triangulation<dim> *>(&data[0].first->get_triangulation()));
     AssertThrow(tria, dealii::ExcNotImplemented());
 
+    // load() only accepts the coarse mesh. The refinement is restored from the restart file anyway.
+    tria->coarsen_global(tria->n_global_levels() - 1);
+
     tria->load(prefix + "_tria");
 
     // deserialize level set first, so the cut operation can classify the cells according to it
