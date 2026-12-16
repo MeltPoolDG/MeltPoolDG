@@ -234,6 +234,15 @@
             "pattern": "24",
             "pattern_description": "[Bool]",
             "actions": "24"
+        },
+        "strategies":
+        {
+            "value": "",
+            "default_value": "",
+            "documentation": "List of comma separated AMR strategies that decide whether cells are refined or coarsened. A cell is flagged for refinement if any of the strategies flags it. Available options are 'indicator' and 'surface'.",
+            "pattern": "25",
+            "pattern_description": "[List of <[Selection indicator|surface ]> of length 0...4294967295 (inclusive)]",
+            "actions": "25"
         }
     },
     "rte":
@@ -245,27 +254,27 @@
                 "value": "not_initialized",
                 "default_value": "not_initialized",
                 "documentation": "Finite Element.FE_Q: hexahedral continuous finite element with polynomial degree p; FE_SimplexP: tetrahedral continuous finite element with polynomial degree p; FE_Q_iso_Q1: hexahedral continuous finite element with p subdivisions containing linear elements; FE_DGQ: hexahedral discontinuous finite element with polynomial degree p",
-                "pattern": "25",
+                "pattern": "26",
                 "pattern_description": "[Selection not_initialized|FE_Q|FE_SimplexP|FE_Q_iso_Q1|FE_DGQ ]",
-                "actions": "25"
+                "actions": "26"
             },
             "degree":
             {
                 "value": "-1",
                 "default_value": "-1",
                 "documentation": "Defines the degree p of the finite element type. If \"type\" is \"FE_Q_iso_Q1\" this parameter defines the number of subdivisions.",
-                "pattern": "26",
+                "pattern": "27",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "26"
+                "actions": "27"
             },
             "quadrature":
             {
                 "value": "not_initialized",
                 "default_value": "not_initialized",
                 "documentation": "Quadrature rule for the cell integrals. gauss: Gauss quadrature suited to the finite element type; gauss_lobatto: Gauss-Lobatto quadrature with p+1 points per direction, which coincide with the nodes of FE_Q and FE_DGQ (only supported for these types).",
-                "pattern": "27",
+                "pattern": "28",
                 "pattern_description": "[Selection not_initialized|gauss|gauss_lobatto ]",
-                "actions": "27"
+                "actions": "28"
             }
         },
         "rte verbosity level":
@@ -273,36 +282,36 @@
             "value": "-1",
             "default_value": "-1",
             "documentation": "Sets the maximum verbosity level of the console output. The maximum level with respect to the  base value is decisive.",
-            "pattern": "28",
+            "pattern": "29",
             "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-            "actions": "28"
+            "actions": "29"
         },
         "predictor type":
         {
             "value": "none",
             "default_value": "none",
             "documentation": "Choose a predictor type.",
-            "pattern": "29",
+            "pattern": "30",
             "pattern_description": "[Selection none|pseudo_time_stepping ]",
-            "actions": "29"
+            "actions": "30"
         },
         "absorptivity type":
         {
             "value": "gradient_based",
             "default_value": "gradient_based",
             "documentation": "Chooses the formulation of the absorptivity coefficient",
-            "pattern": "30",
+            "pattern": "31",
             "pattern_description": "[Selection constant|gradient_based ]",
-            "actions": "30"
+            "actions": "31"
         },
         "avoid singular matrix absorptivity":
         {
             "value": "1e-16",
             "default_value": "1e-16",
             "documentation": "Minimum value for absorptivity to ensure a non-singular matrix for RTE.",
-            "pattern": "31",
+            "pattern": "32",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "31"
+            "actions": "32"
         },
         "linear solver":
         {
@@ -311,63 +320,63 @@
                 "value": "GMRES",
                 "default_value": "GMRES",
                 "documentation": "Set this parameter for choosing an iterative linear solver type.",
-                "pattern": "32",
+                "pattern": "33",
                 "pattern_description": "[Selection CG|GMRES ]",
-                "actions": "32"
+                "actions": "33"
             },
             "preconditioner type":
             {
                 "value": "ILU",
                 "default_value": "ILU",
                 "documentation": "Set this parameter for choosing a preconditioner type.",
-                "pattern": "33",
+                "pattern": "34",
                 "pattern_description": "[Selection Identity|AMG|ILU|Diagonal ]",
-                "actions": "33"
+                "actions": "34"
             },
             "max iterations":
             {
                 "value": "10000",
                 "default_value": "10000",
                 "documentation": "Set the maximum number of iterations for solving the linear system of equations.",
-                "pattern": "34",
+                "pattern": "35",
                 "pattern_description": "[Integer]",
-                "actions": "34"
+                "actions": "35"
             },
             "rel tolerance":
             {
                 "value": "1e-12",
                 "default_value": "1e-12",
                 "documentation": "Set the relative tolerance for a successful solution of the linear system of equations.",
-                "pattern": "35",
+                "pattern": "36",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "35"
+                "actions": "36"
             },
             "abs tolerance":
             {
                 "value": "1e-20",
                 "default_value": "1e-20",
                 "documentation": "Set the absolute tolerance for a successful solution of the linear system of equations.",
-                "pattern": "36",
+                "pattern": "37",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "36"
+                "actions": "37"
             },
             "do matrix free":
             {
                 "value": "true",
                 "default_value": "true",
                 "documentation": "Set this parameter if a matrix free solution procedure should be performed.",
-                "pattern": "37",
+                "pattern": "38",
                 "pattern_description": "[Bool]",
-                "actions": "37"
+                "actions": "38"
             },
             "monitor type":
             {
                 "value": "none",
                 "default_value": "none",
                 "documentation": "Set the monitor type of the linear solver.",
-                "pattern": "38",
+                "pattern": "39",
                 "pattern_description": "[Selection none|reduced|all ]",
-                "actions": "38"
+                "actions": "39"
             }
         },
         "pseudo time stepping":
@@ -377,36 +386,36 @@
                 "value": "1",
                 "default_value": "1",
                 "documentation": "Scaling parameter of diffusion term.",
-                "pattern": "39",
+                "pattern": "40",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "39"
+                "actions": "40"
             },
             "advection term scaling":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "Scaling parameter of advection term.",
-                "pattern": "40",
+                "pattern": "41",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "40"
+                "actions": "41"
             },
             "pseudo time scaling":
             {
                 "value": "0.01",
                 "default_value": "0.01",
                 "documentation": "Determine the pseudo-time step as the product of this scaling and minimum cell size.",
-                "pattern": "41",
+                "pattern": "42",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "41"
+                "actions": "42"
             },
             "rel tolerance":
             {
                 "value": "0.001",
                 "default_value": "0.001",
                 "documentation": "Pseudo-time stepping relative tolerance.",
-                "pattern": "42",
+                "pattern": "43",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "42"
+                "actions": "43"
             },
             "time stepping":
             {
@@ -415,45 +424,45 @@
                     "value": "0",
                     "default_value": "0",
                     "documentation": "Defines the start time for the solution of the levelset problem",
-                    "pattern": "43",
+                    "pattern": "44",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "43"
+                    "actions": "44"
                 },
                 "end time":
                 {
                     "value": "1.79769e+308",
                     "default_value": "1.79769e+308",
                     "documentation": "Sets the end time for the solution of the levelset problem",
-                    "pattern": "44",
+                    "pattern": "45",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "44"
+                    "actions": "45"
                 },
                 "time step size":
                 {
                     "value": "0",
                     "default_value": "0",
                     "documentation": "Sets the step size for time stepping. For non-uniform time stepping, this parameter determines the size of the first time step.",
-                    "pattern": "45",
+                    "pattern": "46",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "45"
+                    "actions": "46"
                 },
                 "max n steps":
                 {
                     "value": "1",
                     "default_value": "1",
                     "documentation": "Sets the maximum number of melt_pool steps",
-                    "pattern": "46",
+                    "pattern": "47",
                     "pattern_description": "[Integer]",
-                    "actions": "46"
+                    "actions": "47"
                 },
                 "time step size function":
                 {
                     "value": "0.0*t",
                     "default_value": "0.0*t",
                     "documentation": "Set an analytical function to determine the time step size. For the prediction of the new time increment, the old time is used.",
-                    "pattern": "47",
+                    "pattern": "48",
                     "pattern_description": "[Anything]",
-                    "actions": "47"
+                    "actions": "48"
                 }
             },
             "linear solver":
@@ -463,63 +472,63 @@
                     "value": "CG",
                     "default_value": "CG",
                     "documentation": "Set this parameter for choosing an iterative linear solver type.",
-                    "pattern": "48",
+                    "pattern": "49",
                     "pattern_description": "[Selection CG|GMRES ]",
-                    "actions": "48"
+                    "actions": "49"
                 },
                 "preconditioner type":
                 {
                     "value": "ILU",
                     "default_value": "ILU",
                     "documentation": "Set this parameter for choosing a preconditioner type.",
-                    "pattern": "49",
+                    "pattern": "50",
                     "pattern_description": "[Selection Identity|AMG|ILU|Diagonal ]",
-                    "actions": "49"
+                    "actions": "50"
                 },
                 "max iterations":
                 {
                     "value": "10000",
                     "default_value": "10000",
                     "documentation": "Set the maximum number of iterations for solving the linear system of equations.",
-                    "pattern": "50",
+                    "pattern": "51",
                     "pattern_description": "[Integer]",
-                    "actions": "50"
+                    "actions": "51"
                 },
                 "rel tolerance":
                 {
                     "value": "1e-12",
                     "default_value": "1e-12",
                     "documentation": "Set the relative tolerance for a successful solution of the linear system of equations.",
-                    "pattern": "51",
+                    "pattern": "52",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "51"
+                    "actions": "52"
                 },
                 "abs tolerance":
                 {
                     "value": "1e-20",
                     "default_value": "1e-20",
                     "documentation": "Set the absolute tolerance for a successful solution of the linear system of equations.",
-                    "pattern": "52",
+                    "pattern": "53",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "52"
+                    "actions": "53"
                 },
                 "do matrix free":
                 {
                     "value": "true",
                     "default_value": "true",
                     "documentation": "Set this parameter if a matrix free solution procedure should be performed.",
-                    "pattern": "53",
+                    "pattern": "54",
                     "pattern_description": "[Bool]",
-                    "actions": "53"
+                    "actions": "54"
                 },
                 "monitor type":
                 {
                     "value": "none",
                     "default_value": "none",
                     "documentation": "Set the monitor type of the linear solver.",
-                    "pattern": "54",
+                    "pattern": "55",
                     "pattern_description": "[Selection none|reduced|all ]",
-                    "actions": "54"
+                    "actions": "55"
                 }
             }
         },
@@ -530,27 +539,27 @@
                 "value": "0.1",
                 "default_value": "0.1",
                 "documentation": "Sets the absorptivity of the gas phase.",
-                "pattern": "55",
+                "pattern": "56",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "55"
+                "actions": "56"
             },
             "absorptivity liquid":
             {
                 "value": "0.9",
                 "default_value": "0.9",
                 "documentation": "Sets the absorptivity of the liquid phase.",
-                "pattern": "56",
+                "pattern": "57",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "56"
+                "actions": "57"
             },
             "avoid div zero constant":
             {
                 "value": "1e-16",
                 "default_value": "1e-16",
                 "documentation": "Sets the absorptivity of the gas phase.",
-                "pattern": "57",
+                "pattern": "58",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "57"
+                "actions": "58"
             }
         }
     },
@@ -561,135 +570,135 @@
             "value": "not_initialized",
             "default_value": "not_initialized",
             "documentation": "Laser model. volumetric: volumetric heat source, the intensity is defined by \"\"intensity profile\"\"; interface_projection: projection-based regularized continuum surface flux in \"direction\", the intensity is defined by \"\"intensity profile\"\"; interface_projection_sharp: projection-based sharp surface flux in \"direction\", the intensity is defined by \"\"intensity profile\"\"; interface_projection_sharp_conforming: projection-based sharp surface flux in \"direction\" on a conforming mesh, the intensity is defined by \"\"intensity profile\"\"; RTE: continuum surface flux projected using the radiative transport equation in \"direction\", supporting shadowing of undercuts, the intensity is defined by \"\"intensity profile\"\"; ",
-            "pattern": "58",
+            "pattern": "59",
             "pattern_description": "[Selection not_initialized|volumetric|interface_projection_regularized|interface_projection_sharp|interface_projection_sharp_conforming|RTE ]",
-            "actions": "58"
+            "actions": "59"
         },
         "intensity profile":
         {
             "value": "Gauss",
             "default_value": "Gauss",
             "documentation": "Laser intensity profile. uniform: note that the \"power\" input is treated as the uniform power density in the whole domain; Gauss: Gaussian laser intensity shape with \"radius\" that retains the \"power\"; Gusarov: see Gusarov et al. (2009); ",
-            "pattern": "59",
+            "pattern": "60",
             "pattern_description": "[Selection uniform|Gauss|Gusarov ]",
-            "actions": "59"
+            "actions": "60"
         },
         "power":
         {
             "value": "0",
             "default_value": "0",
             "documentation": "Laser power",
-            "pattern": "60",
+            "pattern": "61",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "60"
+            "actions": "61"
         },
         "power over time":
         {
             "value": "constant",
             "default_value": "constant",
             "documentation": "Temporal distribution of the laser power",
-            "pattern": "61",
+            "pattern": "62",
             "pattern_description": "[Selection constant|ramp ]",
-            "actions": "61"
+            "actions": "62"
         },
         "power start time":
         {
             "value": "0",
             "default_value": "0",
             "documentation": "In case of time-dependent laser power: activation time of ",
-            "pattern": "62",
+            "pattern": "63",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "62"
+            "actions": "63"
         },
         "power end time":
         {
             "value": "1.79769e+308",
             "default_value": "1.79769e+308",
             "documentation": "In case of time-dependent laser power: end time of ",
-            "pattern": "63",
+            "pattern": "64",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "63"
+            "actions": "64"
         },
         "absorptivity gas":
         {
             "value": "1",
             "default_value": "1",
             "documentation": "Laser energy absorptivity of the gaseous part of the domain.",
-            "pattern": "64",
+            "pattern": "65",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "64"
+            "actions": "65"
         },
         "absorptivity liquid":
         {
             "value": "1",
             "default_value": "1",
             "documentation": "Laser energy absorptivity of the liquid part of the domain.",
-            "pattern": "65",
+            "pattern": "66",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "65"
+            "actions": "66"
         },
         "starting position":
         {
             "value": "",
             "default_value": "",
             "documentation": "Center coordinates of the laser beam starting position on the interface melt\/gas.",
-            "pattern": "66",
+            "pattern": "67",
             "pattern_description": "[List of <[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]> of length 0...4294967295 (inclusive)]",
-            "actions": "66"
+            "actions": "67"
         },
         "scan speed":
         {
             "value": "0",
             "default_value": "0",
             "documentation": "Scan speed of the laser",
-            "pattern": "67",
+            "pattern": "68",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "67"
+            "actions": "68"
         },
         "scan direction":
         {
             "value": "",
             "default_value": "",
             "documentation": "Direction of laser motion as a vector",
-            "pattern": "68",
+            "pattern": "69",
             "pattern_description": "[List of <[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]> of length 0...4294967295 (inclusive)]",
-            "actions": "68"
+            "actions": "69"
         },
         "beam direction":
         {
             "value": "",
             "default_value": "",
             "documentation": "Laser beam direction.",
-            "pattern": "69",
+            "pattern": "70",
             "pattern_description": "[List of <[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]> of length 0...4294967295 (inclusive)]",
-            "actions": "69"
+            "actions": "70"
         },
         "beam rotation axis":
         {
             "value": "",
             "default_value": "",
             "documentation": "Axis around which the initial laser beam direction will be rotated. Relevant only in 3D.",
-            "pattern": "70",
+            "pattern": "71",
             "pattern_description": "[List of <[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]> of length 0...4294967295 (inclusive)]",
-            "actions": "70"
+            "actions": "71"
         },
         "beam rotation angle":
         {
             "value": "0",
             "default_value": "0",
             "documentation": "Rotation angle applied to the laser beam direction (in 3D about 'beam rotation axis' following the right-hand rule; in 2D: as defined by the 2D rotation matrix",
-            "pattern": "71",
+            "pattern": "72",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "71"
+            "actions": "72"
         },
         "radius":
         {
             "value": "0",
             "default_value": "0",
             "documentation": "Laser beam radius.",
-            "pattern": "72",
+            "pattern": "73",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "72"
+            "actions": "73"
         },
         "gusarov":
         {
@@ -698,27 +707,27 @@
                 "value": "0",
                 "default_value": "0",
                 "documentation": "Reflectivity of the material.",
-                "pattern": "73",
+                "pattern": "74",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "73"
+                "actions": "74"
             },
             "extinction coefficient":
             {
                 "value": "0",
                 "default_value": "0",
                 "documentation": "Extinction coefficient in [1\/m].",
-                "pattern": "74",
+                "pattern": "75",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "74"
+                "actions": "75"
             },
             "layer thickness":
             {
                 "value": "0",
                 "default_value": "0",
                 "documentation": "Layer thickness",
-                "pattern": "75",
+                "pattern": "76",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "75"
+                "actions": "76"
             }
         },
         "dirac delta function approximation":
@@ -728,54 +737,54 @@
                 "value": "norm_of_indicator_gradient",
                 "default_value": "norm_of_indicator_gradient",
                 "documentation": "Choose how to smear a parameter over the interface.",
-                "pattern": "76",
+                "pattern": "77",
                 "pattern_description": "[Selection norm_of_indicator_gradient|heaviside_phase_weighted|heaviside_times_heaviside_phase_weighted|reciprocal_phase_weighted|reciprocal_times_heaviside_phase_weighted|heavy_phase_only ]",
-                "actions": "76"
+                "actions": "77"
             },
             "auto weights":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Choose if weights should be computed automatically.",
-                "pattern": "77",
+                "pattern": "78",
                 "pattern_description": "[Bool]",
-                "actions": "77"
+                "actions": "78"
             },
             "gas phase weight":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "If >>> dirac delta function approximation type <<< is set to any phase weighted optionthis parameter controls the (first) weight of the gas phase (level set = -1).",
-                "pattern": "78",
+                "pattern": "79",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "78"
+                "actions": "79"
             },
             "heavy phase weight":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "If >>> dirac delta function approximation type <<< is set to any phase weighted optionthis parameter controls the (first) weight of the heavy phase (level set = 1).",
-                "pattern": "79",
+                "pattern": "80",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "79"
+                "actions": "80"
             },
             "gas phase weight 2":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "If >>> dirac delta function approximation type <<< is set to >>> heaviside_times_heaviside_phase_weighted <<< this parameter controls the second weight of the gas phase (level set = -1).",
-                "pattern": "80",
+                "pattern": "81",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "80"
+                "actions": "81"
             },
             "heavy phase weight 2":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "If >>> dirac delta function approximation type <<< is set to >>> heaviside_times_heaviside_phase_weighted <<< this parameter controls the second weight of the heavy liquid\/solid phase (level set = 1).",
-                "pattern": "81",
+                "pattern": "82",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "81"
+                "actions": "82"
             }
         }
     },
@@ -786,45 +795,45 @@
             "value": ".\/",
             "default_value": ".\/",
             "documentation": "Sets the base directory for all output.",
-            "pattern": "82",
+            "pattern": "83",
             "pattern_description": "[Anything]",
-            "actions": "82"
+            "actions": "83"
         },
         "write frequency":
         {
             "value": "1",
             "default_value": "1",
             "documentation": "Every n timestep that should be written",
-            "pattern": "83",
+            "pattern": "84",
             "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-            "actions": "83"
+            "actions": "84"
         },
         "write time step size":
         {
             "value": "1.79769e+308",
             "default_value": "1.79769e+308",
             "documentation": "Write output output every given time step. If this parameter is set, the output write frequency is deactivated.",
-            "pattern": "84",
+            "pattern": "85",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "84"
+            "actions": "85"
         },
         "output variables":
         {
             "value": "all",
             "default_value": "all",
             "documentation": "Specify variables that you request to output.",
-            "pattern": "85",
+            "pattern": "86",
             "pattern_description": "[List of <[Anything]> of length 0...4294967295 (inclusive)]",
-            "actions": "85"
+            "actions": "86"
         },
         "do user defined postprocessing":
         {
             "value": "false",
             "default_value": "false",
             "documentation": "Set this parameter to true to enable user defined postprocessing.",
-            "pattern": "86",
+            "pattern": "87",
             "pattern_description": "[Bool]",
-            "actions": "86"
+            "actions": "87"
         },
         "paraview":
         {
@@ -833,81 +842,81 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate paraview output.",
-                "pattern": "87",
+                "pattern": "88",
                 "pattern_description": "[Bool]",
-                "actions": "87"
+                "actions": "88"
             },
             "filename":
             {
                 "value": "solution",
                 "default_value": "solution",
                 "documentation": "Sets the base name for paraview output files.",
-                "pattern": "88",
+                "pattern": "89",
                 "pattern_description": "[Anything]",
-                "actions": "88"
+                "actions": "89"
             },
             "n digits timestep":
             {
                 "value": "4",
                 "default_value": "4",
                 "documentation": "Number of digits for the frame number of the vtu-file.",
-                "pattern": "89",
+                "pattern": "90",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "89"
+                "actions": "90"
             },
             "print boundary id":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to output a vtu-file with the boundary id.",
-                "pattern": "90",
+                "pattern": "91",
                 "pattern_description": "[Bool]",
-                "actions": "90"
+                "actions": "91"
             },
             "output subdomains":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to output the subdomain ranks.",
-                "pattern": "91",
+                "pattern": "92",
                 "pattern_description": "[Bool]",
-                "actions": "91"
+                "actions": "92"
             },
             "output material id":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set to true to output the material id.",
-                "pattern": "92",
+                "pattern": "93",
                 "pattern_description": "[Bool]",
-                "actions": "92"
+                "actions": "93"
             },
             "write higher order cells":
             {
                 "value": "true",
                 "default_value": "true",
                 "documentation": "Set this parameter to false to write bi- or trilinear data only. Set this parameter to true to write higher order cell data. Note: higher order cell data can only be written for hexahedron meshes and 2 or 3 dimensions.",
-                "pattern": "93",
+                "pattern": "94",
                 "pattern_description": "[Bool]",
-                "actions": "93"
+                "actions": "94"
             },
             "n groups":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "Number of parallel written vtu-files.",
-                "pattern": "94",
+                "pattern": "95",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "94"
+                "actions": "95"
             },
             "n patches":
             {
                 "value": "0",
                 "default_value": "0",
                 "documentation": "Control number of patches to enable high-order.",
-                "pattern": "95",
+                "pattern": "96",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "95"
+                "actions": "96"
             }
         },
         "particles":
@@ -917,18 +926,18 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate particle paraview output.",
-                "pattern": "96",
+                "pattern": "97",
                 "pattern_description": "[Bool]",
-                "actions": "96"
+                "actions": "97"
             },
             "filename":
             {
                 "value": "particle",
                 "default_value": "particle",
                 "documentation": "Sets the base name for particle output files.",
-                "pattern": "97",
+                "pattern": "98",
                 "pattern_description": "[Anything]",
-                "actions": "97"
+                "actions": "98"
             }
         },
         "points":
@@ -938,18 +947,18 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate point paraview output.",
-                "pattern": "98",
+                "pattern": "99",
                 "pattern_description": "[Bool]",
-                "actions": "98"
+                "actions": "99"
             },
             "filename":
             {
                 "value": "points",
                 "default_value": "points",
                 "documentation": "Sets the base name for point output files.",
-                "pattern": "99",
+                "pattern": "100",
                 "pattern_description": "[Anything]",
-                "actions": "99"
+                "actions": "100"
             }
         }
     },
@@ -960,27 +969,27 @@
             "value": "none",
             "default_value": "none",
             "documentation": "Sets the verbosity of the profiling information to be collected. If set to 'none', no profiling information is collected. If set to 'basic', only data which is cheap to collect is recorded. If set to 'detailed', also data which is expensive to collect is recorded. It is recommended to enable detailed profiling only when necessary for in-depth analysis or debugging purposes.",
-            "pattern": "100",
+            "pattern": "101",
             "pattern_description": "[Selection none|basic|detailed ]",
-            "actions": "100"
+            "actions": "101"
         },
         "write time step size":
         {
             "value": "10",
             "default_value": "10",
             "documentation": "Write profiling output every given time step size. If this parameter is set, the specified parameter for write frequency is overwritten.",
-            "pattern": "101",
+            "pattern": "102",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "101"
+            "actions": "102"
         },
         "time type":
         {
             "value": "real",
             "default_value": "real",
             "documentation": "Choose the type of time measure to write profiling information.",
-            "pattern": "102",
+            "pattern": "103",
             "pattern_description": "[Selection real|simulation ]",
-            "actions": "102"
+            "actions": "103"
         }
     }
 }

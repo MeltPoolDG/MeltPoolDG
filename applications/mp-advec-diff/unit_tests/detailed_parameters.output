@@ -234,6 +234,15 @@
             "pattern": "24",
             "pattern_description": "[Bool]",
             "actions": "24"
+        },
+        "strategies":
+        {
+            "value": "",
+            "default_value": "",
+            "documentation": "List of comma separated AMR strategies that decide whether cells are refined or coarsened. A cell is flagged for refinement if any of the strategies flags it. Available options are 'indicator' and 'surface'.",
+            "pattern": "25",
+            "pattern_description": "[List of <[Selection indicator|surface ]> of length 0...4294967295 (inclusive)]",
+            "actions": "25"
         }
     },
     "advection diffusion":
@@ -245,27 +254,27 @@
                 "value": "not_initialized",
                 "default_value": "not_initialized",
                 "documentation": "Finite Element.FE_Q: hexahedral continuous finite element with polynomial degree p; FE_SimplexP: tetrahedral continuous finite element with polynomial degree p; FE_Q_iso_Q1: hexahedral continuous finite element with p subdivisions containing linear elements; FE_DGQ: hexahedral discontinuous finite element with polynomial degree p",
-                "pattern": "25",
+                "pattern": "26",
                 "pattern_description": "[Selection not_initialized|FE_Q|FE_SimplexP|FE_Q_iso_Q1|FE_DGQ ]",
-                "actions": "25"
+                "actions": "26"
             },
             "degree":
             {
                 "value": "-1",
                 "default_value": "-1",
                 "documentation": "Defines the degree p of the finite element type. If \"type\" is \"FE_Q_iso_Q1\" this parameter defines the number of subdivisions.",
-                "pattern": "26",
+                "pattern": "27",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "26"
+                "actions": "27"
             },
             "quadrature":
             {
                 "value": "not_initialized",
                 "default_value": "not_initialized",
                 "documentation": "Quadrature rule for the cell integrals. gauss: Gauss quadrature suited to the finite element type; gauss_lobatto: Gauss-Lobatto quadrature with p+1 points per direction, which coincide with the nodes of FE_Q and FE_DGQ (only supported for these types).",
-                "pattern": "27",
+                "pattern": "28",
                 "pattern_description": "[Selection not_initialized|gauss|gauss_lobatto ]",
-                "actions": "27"
+                "actions": "28"
             }
         },
         "convection stabilization":
@@ -275,18 +284,18 @@
                 "value": "none",
                 "default_value": "none",
                 "documentation": "Defines the type for convection stabilization.",
-                "pattern": "28",
+                "pattern": "29",
                 "pattern_description": "[Selection none|SUPG ]",
-                "actions": "28"
+                "actions": "29"
             },
             "coefficient":
             {
                 "value": "-1",
                 "default_value": "-1",
                 "documentation": "Defines the stabilization coefficient for convection. (default velocity-dependent).",
-                "pattern": "29",
+                "pattern": "30",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "29"
+                "actions": "30"
             }
         },
         "diffusivity":
@@ -294,27 +303,27 @@
             "value": "0",
             "default_value": "0",
             "documentation": "Defines the diffusivity for the advection diffusion equation ",
-            "pattern": "30",
+            "pattern": "31",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "30"
+            "actions": "31"
         },
         "implementation":
         {
             "value": "meltpooldg",
             "default_value": "meltpooldg",
             "documentation": "Choose the corresponding implementation of the advection diffusion operation.",
-            "pattern": "31",
+            "pattern": "32",
             "pattern_description": "[Selection meltpooldg|adaflo ]",
-            "actions": "31"
+            "actions": "32"
         },
         "enable time dependent bc":
         {
             "value": "false",
             "default_value": "false",
             "documentation": "Set this parameter to true to enable time-dependent bc.",
-            "pattern": "32",
+            "pattern": "33",
             "pattern_description": "[Bool]",
-            "actions": "32"
+            "actions": "33"
         },
         "predictor":
         {
@@ -323,18 +332,18 @@
                 "value": "none",
                 "default_value": "none",
                 "documentation": "Choose a predictor type: none: use old value as initial guess; zero: se zeros as initial guess; linear_extrapolation: calculate the predictor by a linear combination from the two old solution vectors; least_squares_projection: least squares projection (WIP)",
-                "pattern": "33",
+                "pattern": "34",
                 "pattern_description": "[Selection none|zero|linear_extrapolation|least_squares_projection ]",
-                "actions": "33"
+                "actions": "34"
             },
             "n old solutions":
             {
                 "value": "2",
                 "default_value": "2",
                 "documentation": "Choose the number of old solution vectors considered.This parameter is only relevant for least squares projection.For all other predictors, this parameter will be set appropriately.",
-                "pattern": "34",
+                "pattern": "35",
                 "pattern_description": "[Integer]",
-                "actions": "34"
+                "actions": "35"
             }
         },
         "linear solver":
@@ -344,63 +353,63 @@
                 "value": "GMRES",
                 "default_value": "GMRES",
                 "documentation": "Set this parameter for choosing an iterative linear solver type.",
-                "pattern": "35",
+                "pattern": "36",
                 "pattern_description": "[Selection CG|GMRES ]",
-                "actions": "35"
+                "actions": "36"
             },
             "preconditioner type":
             {
                 "value": "Diagonal",
                 "default_value": "Diagonal",
                 "documentation": "Set this parameter for choosing a preconditioner type.",
-                "pattern": "36",
+                "pattern": "37",
                 "pattern_description": "[Selection Identity|AMG|ILU|Diagonal ]",
-                "actions": "36"
+                "actions": "37"
             },
             "max iterations":
             {
                 "value": "10000",
                 "default_value": "10000",
                 "documentation": "Set the maximum number of iterations for solving the linear system of equations.",
-                "pattern": "37",
+                "pattern": "38",
                 "pattern_description": "[Integer]",
-                "actions": "37"
+                "actions": "38"
             },
             "rel tolerance":
             {
                 "value": "1e-12",
                 "default_value": "1e-12",
                 "documentation": "Set the relative tolerance for a successful solution of the linear system of equations.",
-                "pattern": "38",
+                "pattern": "39",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "38"
+                "actions": "39"
             },
             "abs tolerance":
             {
                 "value": "1e-20",
                 "default_value": "1e-20",
                 "documentation": "Set the absolute tolerance for a successful solution of the linear system of equations.",
-                "pattern": "39",
+                "pattern": "40",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "39"
+                "actions": "40"
             },
             "do matrix free":
             {
                 "value": "true",
                 "default_value": "true",
                 "documentation": "Set this parameter if a matrix free solution procedure should be performed.",
-                "pattern": "40",
+                "pattern": "41",
                 "pattern_description": "[Bool]",
-                "actions": "40"
+                "actions": "41"
             },
             "monitor type":
             {
                 "value": "none",
                 "default_value": "none",
                 "documentation": "Set the monitor type of the linear solver.",
-                "pattern": "41",
+                "pattern": "42",
                 "pattern_description": "[Selection none|reduced|all ]",
-                "actions": "41"
+                "actions": "42"
             }
         },
         "time integration":
@@ -410,36 +419,36 @@
                 "value": "crank_nicolson",
                 "default_value": "crank_nicolson",
                 "documentation": "Name of the time integration scheme.",
-                "pattern": "42",
+                "pattern": "43",
                 "pattern_description": "[Selection not_initialized|LSRK_stage_1_order_1|LSRK_stage_3_order_3|LSRK_stage_5_order_4|LSRK_stage_7_order_4|LSRK_stage_9_order_5|RKC_n_stages|SSP_RK_stage_1_order_1|SSP_RK_stage_2_order_2|SSP_RK_stage_3_order_3|implicit_euler|explicit_euler|crank_nicolson|bdf_1|bdf_2|bdf_3|bdf_4|bdf_5|bdf_6|imex ]",
-                "actions": "42"
+                "actions": "43"
             },
             "preconditioner update frequency":
             {
                 "value": "100",
                 "default_value": "100",
                 "documentation": "Frequency at which the preconditioner gets updated.",
-                "pattern": "43",
+                "pattern": "44",
                 "pattern_description": "[Integer]",
-                "actions": "43"
+                "actions": "44"
             },
             "RKC n stages":
             {
                 "value": "5",
                 "default_value": "5",
                 "documentation": "Number of stages for the RKC scheme.",
-                "pattern": "44",
+                "pattern": "45",
                 "pattern_description": "[Integer]",
-                "actions": "44"
+                "actions": "45"
             },
             "epsilon":
             {
                 "value": "0.153846",
                 "default_value": "0.153846",
                 "documentation": "Damping parameter for the RKC scheme.",
-                "pattern": "45",
+                "pattern": "46",
                 "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                "actions": "45"
+                "actions": "46"
             },
             "nlsolve":
             {
@@ -448,72 +457,72 @@
                     "value": "10",
                     "default_value": "10",
                     "documentation": "Set the number of maximum nonlinear iterations with standard tolerances.",
-                    "pattern": "46",
+                    "pattern": "47",
                     "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                    "actions": "46"
+                    "actions": "47"
                 },
                 "field correction tolerance":
                 {
                     "value": "1e-10",
                     "default_value": "1e-10",
                     "documentation": "Set the tolerance for the maximum allowed correction of the unknown field.",
-                    "pattern": "47",
+                    "pattern": "48",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "47"
+                    "actions": "48"
                 },
                 "residual tolerance":
                 {
                     "value": "1e-09",
                     "default_value": "1e-09",
                     "documentation": "Set the tolerance for the maximum allowed residual of the nonlinear system.",
-                    "pattern": "48",
+                    "pattern": "49",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "48"
+                    "actions": "49"
                 },
                 "max nonlinear iterations alt":
                 {
                     "value": "0",
                     "default_value": "0",
                     "documentation": "Set the number of maximum nonlinear iterations with alternative tolerances.",
-                    "pattern": "49",
+                    "pattern": "50",
                     "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                    "actions": "49"
+                    "actions": "50"
                 },
                 "field correction tolerance alt":
                 {
                     "value": "1e-09",
                     "default_value": "1e-09",
                     "documentation": "Set the alternative tolerance for the maximum allowed correction of the unknown field.",
-                    "pattern": "50",
+                    "pattern": "51",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "50"
+                    "actions": "51"
                 },
                 "residual tolerance alt":
                 {
                     "value": "1e-08",
                     "default_value": "1e-08",
                     "documentation": "Set the alternative tolerance for the maximum allowed residual of the nonlinear system.",
-                    "pattern": "51",
+                    "pattern": "52",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "51"
+                    "actions": "52"
                 },
                 "use relative tolerances":
                 {
                     "value": "false",
                     "default_value": "false",
                     "documentation": "Set to true to interpret the residual tolerances relative to the norm of the initial residual and the field correction tolerances relative to the norm of the current solution. If the respective reference norm is zero, the tolerance is applied as an absolute value.",
-                    "pattern": "52",
+                    "pattern": "53",
                     "pattern_description": "[Bool]",
-                    "actions": "52"
+                    "actions": "53"
                 },
                 "verbosity level":
                 {
                     "value": "-1",
                     "default_value": "-1",
                     "documentation": "Set to one for detailed solver output.",
-                    "pattern": "53",
+                    "pattern": "54",
                     "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                    "actions": "53"
+                    "actions": "54"
                 }
             },
             "linear solver":
@@ -523,63 +532,63 @@
                     "value": "GMRES",
                     "default_value": "GMRES",
                     "documentation": "Set this parameter for choosing an iterative linear solver type.",
-                    "pattern": "54",
+                    "pattern": "55",
                     "pattern_description": "[Selection CG|GMRES ]",
-                    "actions": "54"
+                    "actions": "55"
                 },
                 "preconditioner type":
                 {
                     "value": "Identity",
                     "default_value": "Identity",
                     "documentation": "Set this parameter for choosing a preconditioner type.",
-                    "pattern": "55",
+                    "pattern": "56",
                     "pattern_description": "[Selection Identity|AMG|ILU|Diagonal ]",
-                    "actions": "55"
+                    "actions": "56"
                 },
                 "max iterations":
                 {
                     "value": "10000",
                     "default_value": "10000",
                     "documentation": "Set the maximum number of iterations for solving the linear system of equations.",
-                    "pattern": "56",
+                    "pattern": "57",
                     "pattern_description": "[Integer]",
-                    "actions": "56"
+                    "actions": "57"
                 },
                 "rel tolerance":
                 {
                     "value": "1e-12",
                     "default_value": "1e-12",
                     "documentation": "Set the relative tolerance for a successful solution of the linear system of equations.",
-                    "pattern": "57",
+                    "pattern": "58",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "57"
+                    "actions": "58"
                 },
                 "abs tolerance":
                 {
                     "value": "1e-20",
                     "default_value": "1e-20",
                     "documentation": "Set the absolute tolerance for a successful solution of the linear system of equations.",
-                    "pattern": "58",
+                    "pattern": "59",
                     "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-                    "actions": "58"
+                    "actions": "59"
                 },
                 "do matrix free":
                 {
                     "value": "true",
                     "default_value": "true",
                     "documentation": "Set this parameter if a matrix free solution procedure should be performed.",
-                    "pattern": "59",
+                    "pattern": "60",
                     "pattern_description": "[Bool]",
-                    "actions": "59"
+                    "actions": "60"
                 },
                 "monitor type":
                 {
                     "value": "none",
                     "default_value": "none",
                     "documentation": "Set the monitor type of the linear solver.",
-                    "pattern": "60",
+                    "pattern": "61",
                     "pattern_description": "[Selection none|reduced|all ]",
-                    "actions": "60"
+                    "actions": "61"
                 }
             }
         }
@@ -591,45 +600,45 @@
             "value": ".\/",
             "default_value": ".\/",
             "documentation": "Sets the base directory for all output.",
-            "pattern": "61",
+            "pattern": "62",
             "pattern_description": "[Anything]",
-            "actions": "61"
+            "actions": "62"
         },
         "write frequency":
         {
             "value": "1",
             "default_value": "1",
             "documentation": "Every n timestep that should be written",
-            "pattern": "62",
+            "pattern": "63",
             "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-            "actions": "62"
+            "actions": "63"
         },
         "write time step size":
         {
             "value": "1.79769e+308",
             "default_value": "1.79769e+308",
             "documentation": "Write output output every given time step. If this parameter is set, the output write frequency is deactivated.",
-            "pattern": "63",
+            "pattern": "64",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "63"
+            "actions": "64"
         },
         "output variables":
         {
             "value": "all",
             "default_value": "all",
             "documentation": "Specify variables that you request to output.",
-            "pattern": "64",
+            "pattern": "65",
             "pattern_description": "[List of <[Anything]> of length 0...4294967295 (inclusive)]",
-            "actions": "64"
+            "actions": "65"
         },
         "do user defined postprocessing":
         {
             "value": "false",
             "default_value": "false",
             "documentation": "Set this parameter to true to enable user defined postprocessing.",
-            "pattern": "65",
+            "pattern": "66",
             "pattern_description": "[Bool]",
-            "actions": "65"
+            "actions": "66"
         },
         "paraview":
         {
@@ -638,81 +647,81 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate paraview output.",
-                "pattern": "66",
+                "pattern": "67",
                 "pattern_description": "[Bool]",
-                "actions": "66"
+                "actions": "67"
             },
             "filename":
             {
                 "value": "solution",
                 "default_value": "solution",
                 "documentation": "Sets the base name for paraview output files.",
-                "pattern": "67",
+                "pattern": "68",
                 "pattern_description": "[Anything]",
-                "actions": "67"
+                "actions": "68"
             },
             "n digits timestep":
             {
                 "value": "4",
                 "default_value": "4",
                 "documentation": "Number of digits for the frame number of the vtu-file.",
-                "pattern": "68",
+                "pattern": "69",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "68"
+                "actions": "69"
             },
             "print boundary id":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to output a vtu-file with the boundary id.",
-                "pattern": "69",
+                "pattern": "70",
                 "pattern_description": "[Bool]",
-                "actions": "69"
+                "actions": "70"
             },
             "output subdomains":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to output the subdomain ranks.",
-                "pattern": "70",
+                "pattern": "71",
                 "pattern_description": "[Bool]",
-                "actions": "70"
+                "actions": "71"
             },
             "output material id":
             {
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set to true to output the material id.",
-                "pattern": "71",
+                "pattern": "72",
                 "pattern_description": "[Bool]",
-                "actions": "71"
+                "actions": "72"
             },
             "write higher order cells":
             {
                 "value": "true",
                 "default_value": "true",
                 "documentation": "Set this parameter to false to write bi- or trilinear data only. Set this parameter to true to write higher order cell data. Note: higher order cell data can only be written for hexahedron meshes and 2 or 3 dimensions.",
-                "pattern": "72",
+                "pattern": "73",
                 "pattern_description": "[Bool]",
-                "actions": "72"
+                "actions": "73"
             },
             "n groups":
             {
                 "value": "1",
                 "default_value": "1",
                 "documentation": "Number of parallel written vtu-files.",
-                "pattern": "73",
+                "pattern": "74",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "73"
+                "actions": "74"
             },
             "n patches":
             {
                 "value": "0",
                 "default_value": "0",
                 "documentation": "Control number of patches to enable high-order.",
-                "pattern": "74",
+                "pattern": "75",
                 "pattern_description": "[Integer range -2147483648...2147483647 (inclusive)]",
-                "actions": "74"
+                "actions": "75"
             }
         },
         "particles":
@@ -722,18 +731,18 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate particle paraview output.",
-                "pattern": "75",
+                "pattern": "76",
                 "pattern_description": "[Bool]",
-                "actions": "75"
+                "actions": "76"
             },
             "filename":
             {
                 "value": "particle",
                 "default_value": "particle",
                 "documentation": "Sets the base name for particle output files.",
-                "pattern": "76",
+                "pattern": "77",
                 "pattern_description": "[Anything]",
-                "actions": "76"
+                "actions": "77"
             }
         },
         "points":
@@ -743,18 +752,18 @@
                 "value": "false",
                 "default_value": "false",
                 "documentation": "Set this parameter to true to activate point paraview output.",
-                "pattern": "77",
+                "pattern": "78",
                 "pattern_description": "[Bool]",
-                "actions": "77"
+                "actions": "78"
             },
             "filename":
             {
                 "value": "points",
                 "default_value": "points",
                 "documentation": "Sets the base name for point output files.",
-                "pattern": "78",
+                "pattern": "79",
                 "pattern_description": "[Anything]",
-                "actions": "78"
+                "actions": "79"
             }
         }
     },
@@ -765,27 +774,27 @@
             "value": "none",
             "default_value": "none",
             "documentation": "Sets the verbosity of the profiling information to be collected. If set to 'none', no profiling information is collected. If set to 'basic', only data which is cheap to collect is recorded. If set to 'detailed', also data which is expensive to collect is recorded. It is recommended to enable detailed profiling only when necessary for in-depth analysis or debugging purposes.",
-            "pattern": "79",
+            "pattern": "80",
             "pattern_description": "[Selection none|basic|detailed ]",
-            "actions": "79"
+            "actions": "80"
         },
         "write time step size":
         {
             "value": "10",
             "default_value": "10",
             "documentation": "Write profiling output every given time step size. If this parameter is set, the specified parameter for write frequency is overwritten.",
-            "pattern": "80",
+            "pattern": "81",
             "pattern_description": "[Double -MAX_DOUBLE...MAX_DOUBLE (inclusive)]",
-            "actions": "80"
+            "actions": "81"
         },
         "time type":
         {
             "value": "real",
             "default_value": "real",
             "documentation": "Choose the type of time measure to write profiling information.",
-            "pattern": "81",
+            "pattern": "82",
             "pattern_description": "[Selection real|simulation ]",
-            "actions": "81"
+            "actions": "82"
         }
     }
 }
