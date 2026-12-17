@@ -698,11 +698,38 @@ namespace MeltPoolDG::CompressibleFlow
           (exterior_amplitude - interior_amplitude) / (normal_velocity - speed_of_sound);
         const VectorizedArrayType jump_amplitude = delta * normal_derivative_correction;
 
+        // At points with reverse flow, i.e. u_n < 0, the entropy, vorticity and species waves,
+        // which travel with u_n, enter the domain as well. Their incoming amplitudes are set to
+        // zero, so the corrected normal derivative contains none of these waves.
+        const VectorizedArrayType reverse_flow_mask =
+          dealii::compare_and_apply_mask<dealii::SIMDComparison::less_than>(
+            normal_velocity,
+            VectorizedArrayType(0.0),
+            VectorizedArrayType(1.0),
+            VectorizedArrayType(0.0));
+
+        // The entropy wave only changes the density at fixed pressure.
+        const VectorizedArrayType density_correction =
+          -reverse_flow_mask * (interior.grad_density() * normal -
+                                (pressure_gradient * normal) / (speed_of_sound * speed_of_sound));
+
+        // The vorticity waves only change the tangential velocity.
+        const dealii::Tensor<1, dim, VectorizedArrayType> velocity_correction =
+          -reverse_flow_mask *
+          (normal_derivative_of_velocity - normal_derivative_of_normal_velocity * normal);
+
+        // Each species wave only changes its own mass fraction.
+        std::array<VectorizedArrayType, n_species - 1> mass_fraction_corrections;
+        if constexpr (n_species > 1)
+          for (unsigned int species = 0; species < n_species - 1; ++species)
+            mass_fraction_corrections[species] =
+              -reverse_flow_mask * (interior.grad_mass_fraction(species) * normal);
+
         // Compute the exterior primitive variables Q^+
         const VectorizedArrayType exterior_density =
-          density + jump_amplitude * density / speed_of_sound;
+          density + jump_amplitude * density / speed_of_sound + delta * density_correction;
         const dealii::Tensor<1, dim, VectorizedArrayType> exterior_velocity =
-          velocity - jump_amplitude * normal;
+          velocity - jump_amplitude * normal + delta * velocity_correction;
         const VectorizedArrayType exterior_pressure =
           pressure + jump_amplitude * density * speed_of_sound;
 
@@ -718,7 +745,9 @@ namespace MeltPoolDG::CompressibleFlow
           exterior.momentum(d) = exterior_density * exterior_velocity[d];
         if constexpr (n_species > 1)
           for (unsigned int species = 0; species < n_species - 1; ++species)
-            exterior.partial_density(species) = exterior_density * interior.mass_fraction(species);
+            exterior.partial_density(species) =
+              exterior_density *
+              (interior.mass_fraction(species) + delta * mass_fraction_corrections[species]);
         exterior.total_energy() = exterior.inner_energy_from_pressure(exterior_pressure) +
                                   0.5 * exterior_density * (exterior_velocity * exterior_velocity);
 
@@ -749,6 +778,22 @@ namespace MeltPoolDG::CompressibleFlow
               for (unsigned int species = 0; species < n_species - 1; ++species)
                 exterior.grad_partial_density(species) +=
                   scaled_correction * interior.mass_fraction(species) * normal;
+
+            // At points with reverse flow, the corrections of the entropy, vorticity and species
+            // waves are converted to the conserved variables with the chain rule as well.
+            exterior.grad_density() += density_correction * normal;
+            for (unsigned int d = 0; d < dim; ++d)
+              exterior.grad_momentum(d) +=
+                (velocity[d] * density_correction + density * velocity_correction[d]) * normal;
+            exterior.grad_total_energy() += (0.5 * (velocity * velocity) * density_correction +
+                                             density * (velocity * velocity_correction)) *
+                                            normal;
+            if constexpr (n_species > 1)
+              for (unsigned int species = 0; species < n_species - 1; ++species)
+                exterior.grad_partial_density(species) +=
+                  (interior.mass_fraction(species) * density_correction +
+                   density * mass_fraction_corrections[species]) *
+                  normal;
 
             exterior_gradients[q] = exterior_gradient;
           }
