@@ -287,10 +287,14 @@ namespace MeltPoolDG::CompressibleFlow
                                               ConvectiveKernel(flow_scratch_data.material));
 
             for (auto &external_force : external_forces)
-              source += external_force->value(current_time_step,
-                                              cell,
-                                              phi.quadrature_point(q),
-                                              phi.get_value(q));
+              external_force->value(
+                current_time_step,
+                cell,
+                phi.quadrature_point(q),
+                NSpeciesDofStateView<dim, n_species, number, const ConservedVariables>(
+                  phi.get_value(q), flow_scratch_data.material),
+                NSpeciesDofStateView<dim, n_species, number, FlowSourceType>(
+                  source, flow_scratch_data.material));
 
             if (not external_forces.empty())
               phi.submit_value(source, q);
@@ -522,10 +526,14 @@ namespace MeltPoolDG::CompressibleFlow
                 FlowSourceType source;
                 for (auto &external_force : external_forces)
                   {
-                    source += external_force->value(current_time_step,
-                                                    cell,
-                                                    subcell_evaluation.subcell_location(subcell),
-                                                    subcell_evaluation.get_value(subcell));
+                    external_force->value(
+                      current_time_step,
+                      cell,
+                      subcell_evaluation.subcell_location(subcell),
+                      NSpeciesDofStateView<dim, n_species, number, const ConservedVariables>(
+                        subcell_evaluation.get_value(subcell), flow_scratch_data.material),
+                      NSpeciesDofStateView<dim, n_species, number, FlowSourceType>(
+                        source, flow_scratch_data.material));
                   }
                 subcell_evaluation.submit_value(subcell, source);
               }

@@ -236,10 +236,13 @@ namespace MeltPoolDG::CompressibleFlow
                 is_viscous);
 
             for (auto &external_force : external_forces_residual)
-              value_q += external_force->value(current_time_step,
-                                               cell,
-                                               phi.quadrature_point(q),
-                                               phi.get_value(q));
+              external_force->value(
+                current_time_step,
+                cell,
+                phi.quadrature_point(q),
+                DofStateView<dim, number, const ConservedVariables>(phi.get_value(q),
+                                                                    flow_scratch_data.material),
+                DofStateView<dim, number, ConservedVariables>(value_q, flow_scratch_data.material));
 
             value_q -= 1. / current_time_step * (phi.get_value(q) - phi_old.get_value(q));
 

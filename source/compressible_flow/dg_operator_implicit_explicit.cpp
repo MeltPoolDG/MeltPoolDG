@@ -256,10 +256,13 @@ namespace MeltPoolDG::CompressibleFlow
 
             ConservedVariables value_q;
             for (auto &external_force : external_forces_explicit_rhs)
-              value_q += external_force->value(current_time_increment,
-                                               cell,
-                                               phi.quadrature_point(q),
-                                               phi.get_value(q));
+              external_force->value(
+                current_time_increment,
+                cell,
+                phi.quadrature_point(q),
+                DofStateView<dim, number, const ConservedVariables>(phi.get_value(q),
+                                                                    flow_scratch_data.material),
+                DofStateView<dim, number, ConservedVariables>(value_q, flow_scratch_data.material));
 
             phi.submit_gradient(flux, q);
             if (!external_forces_explicit_rhs.empty())
@@ -572,10 +575,13 @@ namespace MeltPoolDG::CompressibleFlow
               (-phi.get_value(q) + phi_intermediate_explicit.get_value(q));
 
             for (auto &external_force : external_forces_implicit_residual)
-              value_q += external_force->value(current_time_increment,
-                                               cell,
-                                               phi.quadrature_point(q),
-                                               phi.get_value(q));
+              external_force->value(
+                current_time_increment,
+                cell,
+                phi.quadrature_point(q),
+                DofStateView<dim, number, const ConservedVariables>(phi.get_value(q),
+                                                                    flow_scratch_data.material),
+                DofStateView<dim, number, ConservedVariables>(value_q, flow_scratch_data.material));
 
             phi.submit_gradient(-flux, q);
             phi.submit_value(value_q, q);
