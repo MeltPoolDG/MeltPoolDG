@@ -19,6 +19,7 @@
 #include "meltpooldg/compressible_flow/material.hpp"
 #include <meltpooldg/compressible_flow/data_types.hpp>
 #include <meltpooldg/compressible_flow/state_views.hpp>
+#include <meltpooldg/compressible_flow/state_views_n_species.hpp>
 #include <meltpooldg/core/scratch_data.hpp>
 #include <meltpooldg/utilities/better_enum.hpp>
 #include <meltpooldg/utilities/matrix_free_util.hpp>
@@ -219,23 +220,28 @@ namespace MeltPoolDG::CompressibleFlow
 
     /**
      * This function computes the value of the external force contribution for the balance of mass,
-     * momentum, and energy equations at the given set of points. The returned value then contains
-     * the body force as given in the respective governing equations and can directly be added to
-     * the right-hand side.
+     * momentum, and energy equations at the given set of points. The contribution is the body force
+     * as given in the respective governing equations. It is added to the values that @p result
+     * points to, so that several forces can be accumulated into the same right-hand side.
      *
      * @param time_step_size Size of the current time step.
      * @param cell_batch_id The ID of the cell batch for which to compute the external force.
      * @param points Coordinates of the points at which the external force is evaluated.
-     * @param w Conserved variables at the corresponding points.
-     *
-     * @return The computed contribution of the external force to be added to the conservation
-     * equations.
+     * @param w View of the conserved variables at the corresponding points.
+     * @param result View of the conserved variables to which the contribution of the external force
+     * is added.
      */
-    virtual ConservedVariablesType<dim, number, n_species>
-    value(number                                                     time_step_size,
-          unsigned int                                               cell_batch_id,
-          const dealii::Point<dim, dealii::VectorizedArray<number>> &points,
-          const ConservedVariablesType<dim, number, n_species>      &w) = 0;
+    virtual void
+    value(
+      number                                                                     time_step_size,
+      unsigned int                                                               cell_batch_id,
+      const dealii::Point<dim, dealii::VectorizedArray<number>>                 &points,
+      NSpeciesDofStateView<dim,
+                           n_species,
+                           number,
+                           const ConservedVariablesType<dim, number, n_species>> w,
+      NSpeciesDofStateView<dim, n_species, number, ConservedVariablesType<dim, number, n_species>>
+        result) = 0;
   };
 
 

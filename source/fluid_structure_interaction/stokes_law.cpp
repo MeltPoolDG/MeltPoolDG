@@ -25,27 +25,27 @@
 #include <numbers>
 
 
-template <int dim, typename number, typename ObstacleType>
-MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType>::
-  StokesLawSphericalParticleForce(const VectorType                     &solution,
-                                  const MatrixFreeContext<dim, number> &matrix_free,
-                                  const number                          dynamic_viscosity)
+template <int dim, typename number, typename ObstacleType, int n_species>
+MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType, n_species>::
+  StokesLawSphericalParticleForce(const VectorType                                  &solution,
+                                  const MatrixFreeContext<dim, number>              &matrix_free,
+                                  const CompressibleFlow::MaterialPhaseData<number> &material)
   : matrix_free(matrix_free)
   , solution(solution)
-  , dynamic_viscosity(dynamic_viscosity)
+  , material(material)
 {}
 
-template <int dim, typename number, typename ObstacleType>
+template <int dim, typename number, typename ObstacleType, int n_species>
 void
-MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType>::add_load_to_obstacles(
-  ObstacleField<dim, number, ObstacleType> &obstacle_field) const
+MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType, n_species>::
+  add_load_to_obstacles(ObstacleField<dim, number, ObstacleType> &obstacle_field) const
 {
   for (DEMParticleAccessor<dim, number> &particle : obstacle_field.locally_owned_particle_range())
     {
-      dealii::FEPointEvaluation<dim + 2, dim> fe_point_eval(
-        *matrix_free.mf.get_mapping_info().mapping,
-        matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
-        dealii::UpdateFlags::update_values);
+      dealii::FEPointEvaluation<CompressibleFlow::n_conserved_variables<dim, n_species>, dim>
+                                 fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
+                      matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
+                      dealii::UpdateFlags::update_values);
       dealii::Point<dim, number> coordinates_on_unit_cell =
         matrix_free.mf.get_mapping_info().mapping->transform_real_to_unit_cell(
           particle.get_surrounding_cell(), particle.get_location());
@@ -58,37 +58,42 @@ MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType>::add_load
       dof_cell->get_dof_values(solution, dof_values);
       fe_point_eval.evaluate(dof_values, dealii::EvaluationFlags::values);
 
-      dealii::Tensor<1, dim + 2, number> w = fe_point_eval.get_value(0);
-      dealii::Tensor<1, dim, number>     fluid_velocity;
-      for (unsigned i = 0; i < dim; ++i)
-        fluid_velocity[i] = w[i + 1] / w[0];
+      const CompressibleFlow::ConservedVariablesType<dim, number, n_species, number> w =
+        fe_point_eval.get_value(0);
+      const CompressibleFlow::NSpeciesDofStateView<
+        dim,
+        n_species,
+        number,
+        const CompressibleFlow::ConservedVariablesType<dim, number, n_species, number>>
+        fluid_state(w, material);
 
-      dealii::Tensor<1, dim> particle_force = 6. * std::numbers::pi * particle.radius() *
-                                              (fluid_velocity - particle.linear_velocity()) *
-                                              dynamic_viscosity;
+      dealii::Tensor<1, dim> particle_force =
+        6. * std::numbers::pi * particle.radius() *
+        (fluid_state.velocity() - particle.linear_velocity()) * fluid_state.dynamic_viscosity();
       particle.add_force(particle_force);
     }
 }
 
-template <int dim, typename number, typename ObstacleType>
-MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::StokesLawFluidForce(
+template <int dim, typename number, typename ObstacleType, int n_species>
+MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType, n_species>::StokesLawFluidForce(
   const dealii::LinearAlgebra::distributed::Vector<number> &solution,
   ObstacleField<dim, number, ObstacleType>                 &obstacle_handler,
   const MatrixFreeContext<dim, number>                     &matrix_free,
-  const number                                              dynamic_viscosity)
+  const CompressibleFlow::MaterialPhaseData<number>        &material)
   : solution(solution)
-  , dynamic_viscosity(dynamic_viscosity)
+  , material(material)
   , matrix_free(matrix_free)
   , obstacle_handler(obstacle_handler)
 {}
 
-template <int dim, typename number, typename ObstacleType>
-auto
-MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
+template <int dim, typename number, typename ObstacleType, int n_species>
+void
+MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType, n_species>::value(
   const number,
   const unsigned int cell_batch_id,
   const dealii::Point<dim, dealii::VectorizedArray<number>> &,
-  const ConservedVariablesType &) -> ConservedVariablesType
+  CompressibleFlow::NSpeciesDofStateView<dim, n_species, number, const ConservedVariablesType>,
+  CompressibleFlow::NSpeciesDofStateView<dim, n_species, number, ConservedVariablesType> result)
 {
   std::vector<dealii::TriaIterator<dealii::CellAccessor<dim>>> cell_iterators =
     cells_in_cell_batch(matrix_free.mf, cell_batch_id);
@@ -104,10 +109,11 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
           for (const DEMParticleAccessor<dim, number> &particle :
                obstacle_handler.particles_in_cell(cell))
             {
-              dealii::FEPointEvaluation<dim + 2, dim> fe_point_eval(
-                *matrix_free.mf.get_mapping_info().mapping,
-                matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
-                dealii::UpdateFlags::update_values);
+              dealii::FEPointEvaluation<CompressibleFlow::n_conserved_variables<dim, n_species>,
+                                        dim>
+                                         fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
+                              matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
+                              dealii::UpdateFlags::update_values);
               dealii::Point<dim, number> coordinates_on_unit_cell =
                 matrix_free.mf.get_mapping_info().mapping->transform_real_to_unit_cell(
                   particle.get_surrounding_cell(), particle.get_location());
@@ -121,17 +127,21 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
               dof_cell->get_dof_values(solution, dof_values);
               fe_point_eval.evaluate(dof_values, dealii::EvaluationFlags::values);
 
-              dealii::Tensor<1, dim + 2, number> conserved_variables = fe_point_eval.get_value(0);
+              const CompressibleFlow::ConservedVariablesType<dim, number, n_species, number>
+                conserved_variables = fe_point_eval.get_value(0);
+              const CompressibleFlow::NSpeciesDofStateView<
+                dim,
+                n_species,
+                number,
+                const CompressibleFlow::ConservedVariablesType<dim, number, n_species, number>>
+                fluid_state(conserved_variables, material);
 
-              // compute fluid velocity at particle location from corresponding conserved variables
-              dealii::Tensor<1, dim, number> fluid_velocity;
-              for (unsigned i = 0; i < dim; ++i)
-                fluid_velocity[i] = conserved_variables[i + 1] / conserved_variables[0];
-
-              // compute force contribution according to Stokes' law
+              // compute force contribution according to Stokes' law with the fluid velocity and
+              // viscosity at the particle location
               dealii::Tensor<1, dim, number> individual_particle_force =
                 -6. * std::numbers::pi * particle.radius() *
-                (fluid_velocity - particle.linear_velocity()) * dynamic_viscosity;
+                (fluid_state.velocity() - particle.linear_velocity()) *
+                fluid_state.dynamic_viscosity();
 
               for (int j = 0; j < dim; ++j)
                 cell_penalty_force[j][i] += individual_particle_force[j] / cell_volume;
@@ -139,23 +149,33 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType>::value(
         }
     }
 
-  ConservedVariablesType fluid_force;
-  for (int d = 0; d < dim; ++d)
-    fluid_force[d + 1] = cell_penalty_force[d];
-  return fluid_force;
+  for (unsigned int d = 0; d < dim; ++d)
+    result.momentum(d) += cell_penalty_force[d];
 }
 
 template struct MeltPoolDG::
-  StokesLawSphericalParticleForce<1, double, MeltPoolDG::SphericalParticle<1, double>>;
+  StokesLawSphericalParticleForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 1>;
 template struct MeltPoolDG::
-  StokesLawSphericalParticleForce<2, double, MeltPoolDG::SphericalParticle<2, double>>;
+  StokesLawSphericalParticleForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 1>;
 template struct MeltPoolDG::
-  StokesLawSphericalParticleForce<3, double, MeltPoolDG::SphericalParticle<3, double>>;
+  StokesLawSphericalParticleForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 1>;
+template struct MeltPoolDG::
+  StokesLawSphericalParticleForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 2>;
+template struct MeltPoolDG::
+  StokesLawSphericalParticleForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 2>;
+template struct MeltPoolDG::
+  StokesLawSphericalParticleForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 2>;
 
 
 template struct MeltPoolDG::
-  StokesLawFluidForce<1, double, MeltPoolDG::SphericalParticle<1, double>>;
+  StokesLawFluidForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 1>;
 template struct MeltPoolDG::
-  StokesLawFluidForce<2, double, MeltPoolDG::SphericalParticle<2, double>>;
+  StokesLawFluidForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 1>;
 template struct MeltPoolDG::
-  StokesLawFluidForce<3, double, MeltPoolDG::SphericalParticle<3, double>>;
+  StokesLawFluidForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 1>;
+template struct MeltPoolDG::
+  StokesLawFluidForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 2>;
+template struct MeltPoolDG::
+  StokesLawFluidForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 2>;
+template struct MeltPoolDG::
+  StokesLawFluidForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 2>;

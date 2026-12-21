@@ -23,8 +23,8 @@
 #include <utility>
 
 
-template <int dim, typename number, typename ObstacleType>
-MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType>::BrinkmanObstacleForce(
+template <int dim, typename number, typename ObstacleType, int n_species>
+MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType, n_species>::BrinkmanObstacleForce(
   const VectorType                       &solution,
   const MatrixFreeContext<dim, number>   &matrix_free,
   const BrinkmanPenalizationData<number> &data)
@@ -33,9 +33,9 @@ MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType>::BrinkmanObstacleFo
   , solution(solution)
 {}
 
-template <int dim, typename number, typename ObstacleType>
+template <int dim, typename number, typename ObstacleType, int n_species>
 void
-MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType>::add_load_to_obstacles(
+MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType, n_species>::add_load_to_obstacles(
   ObstacleField<dim, number, ObstacleType> &obstacle_field) const
 {
   using VectorizedArrayType = dealii::VectorizedArray<number>;
@@ -48,9 +48,8 @@ MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType>::add_load_to_obstac
                            dealii::Tensor<1, dim, number> &,
                            const VectorType                    &solution,
                            const std::pair<unsigned, unsigned> &cell_range) {
-      FECellIntegrator<dim, dim + 2, number> phi(matrix_free.mf,
-                                                 matrix_free.dof_idx,
-                                                 matrix_free.quad_idx);
+      FECellIntegrator<dim, CompressibleFlow::n_conserved_variables<dim, n_species>, number> phi(
+        matrix_free.mf, matrix_free.dof_idx, matrix_free.quad_idx);
 
       for (unsigned cell = cell_range.first; cell < cell_range.second; ++cell)
         {
@@ -125,8 +124,8 @@ MeltPoolDG::BrinkmanObstacleForce<dim, number, ObstacleType>::add_load_to_obstac
   matrix_free.mf.cell_loop(local_apply_cell, particle_force_dummy, solution);
 }
 
-template <int dim, typename number, typename ObstacleType>
-MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>::
+template <int dim, typename number, typename ObstacleType, int n_species>
+MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType, n_species>::
   BrinkmanPenalizationResidualContribution(
     const BrinkmanPenalizationData<number> &brinkman_penalization_data,
     const std::shared_ptr<MatrixFreeCellBatchParticleCache<dim, number, ObstacleType>> &cell_cache)
@@ -136,19 +135,17 @@ MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>:
   AssertThrow(cell_cache != nullptr, dealii::ExcMessage("Cell cache must not be null."));
 }
 
-template <int dim, typename number, typename ObstacleType>
-auto
-MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>::value(
+template <int dim, typename number, typename ObstacleType, int n_species>
+void
+MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType, n_species>::value(
   const number,
   const unsigned int                                         cell_batch_id,
   const dealii::Point<dim, dealii::VectorizedArray<number>> &q_point,
-  const CompressibleVariablesType                           &w_q) -> CompressibleVariablesType
+  CompressibleFlow::NSpeciesDofStateView<dim, n_species, number, const CompressibleVariablesType>
+                                                                                            w_q,
+  CompressibleFlow::NSpeciesDofStateView<dim, n_species, number, CompressibleVariablesType> result)
 {
   using VectorizedArrayType = dealii::VectorizedArray<number>;
-
-  dealii::Tensor<1, dim, VectorizedArrayType> fluid_momentum;
-  for (int d = 0; d < dim; ++d)
-    fluid_momentum[d] = w_q[d + 1];
 
   dealii::Tensor<1, dim, VectorizedArrayType> momentum_penalty;
   VectorizedArrayType                         energy_penalty = 0.;
@@ -161,21 +158,19 @@ MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>:
         brinkman_penalization_data.mask_function_type, q_point, particle);
       dealii::Tensor<1, dim, VectorizedArrayType> particle_momentum_penalty =
         mask / brinkman_penalization_data.permeability *
-        (fluid_momentum - w_q[0] * local_obstacle_velocity);
+        (w_q.momentum() - w_q.density() * local_obstacle_velocity);
       momentum_penalty -= particle_momentum_penalty;
-      energy_penalty -= particle_momentum_penalty * fluid_momentum / w_q[0];
+      energy_penalty -= particle_momentum_penalty * w_q.momentum() / w_q.density();
     }
 
-  CompressibleVariablesType fluid_force;
-  for (int d = 0; d < dim; ++d)
-    fluid_force[d + 1] = momentum_penalty[d];
-  fluid_force[dim + 1] = energy_penalty;
-  return fluid_force;
+  for (unsigned int d = 0; d < dim; ++d)
+    result.momentum(d) += momentum_penalty[d];
+  result.total_energy() += energy_penalty;
 }
 
-template <int dim, typename number, typename ObstacleType>
+template <int dim, typename number, typename ObstacleType, int n_species>
 auto
-MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType>::value(
+MeltPoolDG::BrinkmanPenalizationResidualContribution<dim, number, ObstacleType, n_species>::value(
   const number                                               density,
   const unsigned int                                         cell_batch_id,
   const dealii::Point<dim, dealii::VectorizedArray<number>> &location,
@@ -264,11 +259,18 @@ MeltPoolDG::BrinkmanPenalizationJacobianContribution<dim, number, ObstacleType>:
 }
 
 template struct MeltPoolDG::
-  BrinkmanPenalizationResidualContribution<1, double, MeltPoolDG::SphericalParticle<1, double>>;
+  BrinkmanPenalizationResidualContribution<1, double, MeltPoolDG::SphericalParticle<1, double>, 1>;
 template struct MeltPoolDG::
-  BrinkmanPenalizationResidualContribution<2, double, MeltPoolDG::SphericalParticle<2, double>>;
+  BrinkmanPenalizationResidualContribution<2, double, MeltPoolDG::SphericalParticle<2, double>, 1>;
 template struct MeltPoolDG::
-  BrinkmanPenalizationResidualContribution<3, double, MeltPoolDG::SphericalParticle<3, double>>;
+  BrinkmanPenalizationResidualContribution<3, double, MeltPoolDG::SphericalParticle<3, double>, 1>;
+template struct MeltPoolDG::
+  BrinkmanPenalizationResidualContribution<1, double, MeltPoolDG::SphericalParticle<1, double>, 2>;
+template struct MeltPoolDG::
+  BrinkmanPenalizationResidualContribution<2, double, MeltPoolDG::SphericalParticle<2, double>, 2>;
+template struct MeltPoolDG::
+  BrinkmanPenalizationResidualContribution<3, double, MeltPoolDG::SphericalParticle<3, double>, 2>;
+
 template struct MeltPoolDG::
   BrinkmanPenalizationJacobianContribution<1, double, MeltPoolDG::SphericalParticle<1, double>>;
 template struct MeltPoolDG::
@@ -278,8 +280,14 @@ template struct MeltPoolDG::
 
 
 template struct MeltPoolDG::
-  BrinkmanObstacleForce<1, double, MeltPoolDG::SphericalParticle<1, double>>;
+  BrinkmanObstacleForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 1>;
 template struct MeltPoolDG::
-  BrinkmanObstacleForce<2, double, MeltPoolDG::SphericalParticle<2, double>>;
+  BrinkmanObstacleForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 1>;
 template struct MeltPoolDG::
-  BrinkmanObstacleForce<3, double, MeltPoolDG::SphericalParticle<3, double>>;
+  BrinkmanObstacleForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 1>;
+template struct MeltPoolDG::
+  BrinkmanObstacleForce<1, double, MeltPoolDG::SphericalParticle<1, double>, 2>;
+template struct MeltPoolDG::
+  BrinkmanObstacleForce<2, double, MeltPoolDG::SphericalParticle<2, double>, 2>;
+template struct MeltPoolDG::
+  BrinkmanObstacleForce<3, double, MeltPoolDG::SphericalParticle<3, double>, 2>;

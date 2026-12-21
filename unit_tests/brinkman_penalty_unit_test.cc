@@ -16,6 +16,7 @@
 
 #include <meltpooldg/compressible_flow/dg_operation.hpp>
 #include <meltpooldg/compressible_flow/operation_data.hpp>
+#include <meltpooldg/compressible_flow/state_views.hpp>
 #include <meltpooldg/core/finite_element_data.hpp>
 #include <meltpooldg/core/scratch_data.hpp>
 #include <meltpooldg/fluid_structure_interaction/brinkman_penalization.hpp>
@@ -44,6 +45,7 @@ using namespace MeltPoolDG;
  * @param mask_function Mask function defining the penalized regions.
  * @param obstacle_field Obstacle field used as the basis for computing the penalty vector.
  * @param time_step_size Time-step size used in the penalty computation.
+ * @param material Material data of the fluid.
  * @param dof_idx Dof index relevant to the matrix-free object.
  * @param quad_idx Quadrature index relevant to the matrix-free object.
  */
@@ -54,7 +56,8 @@ add_penalty_vector(const MatrixFreeContext<dim, number>                     &mat
                    dealii::LinearAlgebra::distributed::Vector<number>       &dst,
                    const BrinkmanPenalizationData<number>                   &data,
                    ObstacleField<dim, number, ObstacleType>                 &obstacle_field,
-                   const number                                              time_step_size)
+                   const number                                              time_step_size,
+                   const CompressibleFlow::MaterialPhaseData<number>        &material)
 {
   using VectorType = dealii::LinearAlgebra::distributed::Vector<number>;
 
@@ -90,10 +93,19 @@ add_penalty_vector(const MatrixFreeContext<dim, number>                     &mat
 
           for (const unsigned int q : phi.quadrature_point_indices())
             {
-              auto penalty = brinkman_contribution.value(time_step_size,
-                                                         cell,
-                                                         phi.quadrature_point(q),
-                                                         phi.get_value(q));
+              CompressibleFlow::ConservedVariablesType<dim, number> penalty;
+              brinkman_contribution.value(
+                time_step_size,
+                cell,
+                phi.quadrature_point(q),
+                CompressibleFlow::DofStateView<
+                  dim,
+                  number,
+                  const CompressibleFlow::ConservedVariablesType<dim, number>>(phi.get_value(q),
+                                                                               material),
+                CompressibleFlow::
+                  DofStateView<dim, number, CompressibleFlow::ConservedVariablesType<dim, number>>(
+                    penalty, material));
               phi.submit_value(penalty, q);
             }
 
@@ -412,7 +424,8 @@ public:
                        penalty_vec,
                        brinkman_penalization_data,
                        *obstacle_field,
-                       0.1 /* using pseudo time step size */);
+                       0.1 /* using pseudo time step size */,
+                       flow_material);
 
     // print the results to the console
     print_test_results(penalty_vec);

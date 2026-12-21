@@ -257,8 +257,12 @@ namespace MeltPoolDG::Multiphase
             }
 
           for (auto &external_force : external_forces)
-            flux +=
-              external_force->value(time_step, cell, eval.quadrature_point(q), eval.get_value(q));
+            external_force->value(
+              time_step,
+              cell,
+              eval.quadrature_point(q),
+              DofStateView(eval.get_value(q), material),
+              CompressibleFlow::DofStateView<dim, number, FlowSourceType>(flux, material));
 
           eval.submit_value(flux, q);
           eval.submit_gradient(grad_flux, q);
