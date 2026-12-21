@@ -417,6 +417,11 @@ namespace MeltPoolDG::CompressibleFlow
      * is averaged over each boundary face instead of the whole boundary, so no global communication
      * is needed.
      *
+     * At points with reverse flow, i.e. a negative normal velocity, the entropy, vorticity and
+     * species waves enter the domain as well. Following [2], their incoming amplitudes are set to
+     * zero there. The corrected normal derivative then contains none of these waves, and the
+     * acoustic wave is treated as at the other points.
+     *
      * The exterior state requires a nodal element with its nodes at the Gauss-Lobatto points,
      * N + 1 quadrature points per direction, and axis-aligned rectangular or cuboid cells at the
      * boundary whose reference axes point along the coordinate axes with the same index.
@@ -424,6 +429,9 @@ namespace MeltPoolDG::CompressibleFlow
      * [1] Shehadi and van der Weide (2024), "A polynomial-correction Navier-Stokes characteristic
      * boundary condition", Computer Physics Communications 303, 109194,
      * https://doi.org/10.1016/j.cpc.2024.109194
+     *
+     * [2] Thompson (1987), "Time dependent boundary conditions for hyperbolic systems", Journal of
+     * Computational Physics 68, 1-24
      *
      * @param phi_m The evaluator of the interior side, as in evaluate().
      * @param material The material data passed to the views.
