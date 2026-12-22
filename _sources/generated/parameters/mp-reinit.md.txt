@@ -83,10 +83,11 @@
 | [`predictor`](#reinitialization-predictor) | `object` |  | [See table](#reinitialization-predictor) |
 | [`linear solver`](#reinitialization-linear-solver) | `object` |  | [See table](#reinitialization-linear-solver) |
 | `enable` | `boolean` | `True` | Set to true to activate reinitialization. |
-| `type` | `string` | `olsson2007` | Sets the type of reinitialization model that should be used.<br><br>Allowed values:<br>- `olsson2007`<br>- `elliptic`<br>- `geometric` |
+| `type` | `string` | `olsson2007` | Sets the type of reinitialization model that should be used.<br><br>Allowed values:<br>- `olsson2007`<br>- `elliptic`<br>- `geometric`<br>- `geometric_projection` |
 | [`interface thickness parameter`](#reinitialization-interface-thickness-parameter) | `object` |  | [See table](#reinitialization-interface-thickness-parameter) |
 | [`elliptic`](#reinitialization-elliptic) | `object` |  | [See table](#reinitialization-elliptic) |
 | [`geometric`](#reinitialization-geometric) | `object` |  | [See table](#reinitialization-geometric) |
+| [`geometric projection`](#reinitialization-geometric-projection) | `object` |  | [See table](#reinitialization-geometric-projection) |
 | [`hyperbolic`](#reinitialization-hyperbolic) | `object` |  | [See table](#reinitialization-hyperbolic) |
 
 <a id="reinitialization-fe"></a>
@@ -158,6 +159,14 @@
 |---|---|---|---|
 | `verbosity` | `integer` | `0` | Choose the verbosity level. 0 means silent, 1 means verbose. |
 | `max distance` | `number` | `1.61792e+308` | Maximum distance from the zero-level-set where the signeddistance function is reconstructed. |
+
+<a id="reinitialization-geometric-projection"></a>
+### `reinitialization: geometric projection`
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `max newton iterations` | `integer` | `20` | Maximum number of Newton iterations of the closest-point search per cut cell. |
+| `newton tolerance` | `number` | `1e-10` | Tolerance of the Newton update of the closest point in unit coordinates of the cell, i.e., relative to the cell size. |
 
 <a id="reinitialization-hyperbolic"></a>
 ### `reinitialization: hyperbolic`

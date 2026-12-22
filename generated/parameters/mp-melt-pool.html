@@ -1181,7 +1181,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">olsson2007</span></code></p></td>
-<td><p>Sets the type of reinitialization model that should be used.<br><br>Allowed values:<br>- <code class="docutils literal notranslate"><span class="pre">olsson2007</span></code><br>- <code class="docutils literal notranslate"><span class="pre">elliptic</span></code><br>- <code class="docutils literal notranslate"><span class="pre">geometric</span></code></p></td>
+<td><p>Sets the type of reinitialization model that should be used.<br><br>Allowed values:<br>- <code class="docutils literal notranslate"><span class="pre">olsson2007</span></code><br>- <code class="docutils literal notranslate"><span class="pre">elliptic</span></code><br>- <code class="docutils literal notranslate"><span class="pre">geometric</span></code><br>- <code class="docutils literal notranslate"><span class="pre">geometric_projection</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#level-set-reinitialization-interface-thickness-parameter"><span class="std std-ref">interface thickness parameter</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">object</span></code></p></td>
@@ -1198,7 +1198,12 @@
 <td><p></p></td>
 <td><p><a class="reference internal" href="#level-set-reinitialization-geometric"><span class="std std-ref">See table</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#level-set-reinitialization-hyperbolic"><span class="std std-ref">hyperbolic</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#level-set-reinitialization-geometric-projection"><span class="std std-ref">geometric projection</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">object</span></code></p></td>
+<td><p></p></td>
+<td><p><a class="reference internal" href="#level-set-reinitialization-geometric-projection"><span class="std std-ref">See table</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#level-set-reinitialization-hyperbolic"><span class="std std-ref">hyperbolic</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">object</span></code></p></td>
 <td><p></p></td>
 <td><p><a class="reference internal" href="#level-set-reinitialization-hyperbolic"><span class="std std-ref">See table</span></a></p></td>
@@ -1446,6 +1451,31 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.61792e+308</span></code></p></td>
 <td><p>Maximum distance from the zero-level-set where the signeddistance function is reconstructed.</p></td>
+</tr>
+</tbody>
+</table>
+<p><a id="level-set-reinitialization-geometric-projection"></a></p>
+</section>
+<section id="level-set-reinitialization-geometric-projection">
+<h4><code class="docutils literal notranslate"><span class="pre">level</span> <span class="pre">set:</span> <span class="pre">reinitialization:</span> <span class="pre">geometric</span> <span class="pre">projection</span></code><a class="headerlink" href="#level-set-reinitialization-geometric-projection" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">newton</span> <span class="pre">iterations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">integer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span></code></p></td>
+<td><p>Maximum number of Newton iterations of the closest-point search per cut cell.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">newton</span> <span class="pre">tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Tolerance of the Newton update of the closest point in unit coordinates of the cell, i.e., relative to the cell size.</p></td>
 </tr>
 </tbody>
 </table>
