@@ -153,7 +153,7 @@ cp CMakeUserPresets.json.template CMakeUserPresets.json
 
 ## Code Formatting
 
-Ensure that `clang-format` and `autopep8` are installed. We use the `clang-format` version provided by **deal.II (v16)**, which can be installed via the following script:
+Ensure that `clang-format` and `autopep8` are installed. We use the `clang-format` version provided by **deal.II (v23)**, which can be installed via the following script:
 
 🔗 [Download clang-format](https://github.com/dealii/dealii/blob/master/contrib/utilities/download_clang_format)
 

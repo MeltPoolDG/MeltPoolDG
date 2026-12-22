@@ -22,14 +22,14 @@ sudo apt-get install numdiff
 
 ### Installation of clang-format
 
-We require clang-format 16. If your OS does not support this version, you can install it manually by running:
+We require clang-format 23. If your OS does not support this version, you can install it manually by running:
 
 ```bash
 bash path_to_dealii/dealii/contrib/utilities/download_clang_format
 ```
 You could add it to your `~/.bashrc` file as follows
 ```bash
-export PATH="$PATH:path_to_dealii/dealii/contrib/utilities/programs/clang-16/bin"
+export PATH="$PATH:path_to_dealii/dealii/contrib/utilities/programs/clang-23/bin"
 ```
 
 ## Full installation of MeltPoolDG including dependencies (recommended)
