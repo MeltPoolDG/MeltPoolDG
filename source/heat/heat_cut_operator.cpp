@@ -1041,10 +1041,10 @@ namespace MeltPoolDG::Heat
     if (cell_category == CutUtil::CellCategory::liquid)
       {
         DomainEval                    eval_l(matrix_free,
-                          heat_cut_dof_idx /*dof_no*/,
-                          heat_quad_idx /*quad_no*/,
-                          0 /*selected component*/,
-                          cell_category /*active_fe_index*/);
+                                             heat_cut_dof_idx /*dof_no*/,
+                                             heat_quad_idx /*quad_no*/,
+                                             0 /*selected component*/,
+                                             cell_category /*active_fe_index*/);
         std::unique_ptr<DomainEval<>> T_eval_l;
         if (do_solidification)
           T_eval_l = std::make_unique<DomainEval<>>(eval_l);
@@ -1083,18 +1083,18 @@ namespace MeltPoolDG::Heat
       {
         // use FEEvaluation and FEPointEvaluation in combination for intersected cells
         DomainEval                    eval_cell_l(matrix_free,
-                               heat_cut_dof_idx /*dof_no*/,
-                               heat_quad_idx /*quad_no*/,
-                               0 /*selected component*/,
-                               cell_category /*active_fe_index*/);
+                                                  heat_cut_dof_idx /*dof_no*/,
+                                                  heat_quad_idx /*quad_no*/,
+                                                  0 /*selected component*/,
+                                                  cell_category /*active_fe_index*/);
         std::unique_ptr<DomainEval<>> T_eval_cell_l;
         if (evapor_cooling or do_solidification)
           T_eval_cell_l = std::make_unique<DomainEval<>>(eval_cell_l);
 
         PointEval                    eval_subdomain_l(*mapping_info_cells[0],
-                                   reference_finite_element_heat,
-                                   0 /*selected component*/,
-                                   true /*force_lexicographic_numbering*/);
+                                                      reference_finite_element_heat,
+                                                      0 /*selected component*/,
+                                                      true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<>> T_eval_subdomain_l;
         if (do_solidification)
           T_eval_subdomain_l =
@@ -1149,18 +1149,18 @@ namespace MeltPoolDG::Heat
       {
         // use FEEvaluation and FEPointEvaluation in combination for intersected cells
         DomainEval                    eval_cell_l(matrix_free,
-                               heat_cut_dof_idx /*dof_no*/,
-                               heat_quad_idx /*quad_no*/,
-                               0 /*selected component*/,
-                               cell_category /*active_fe_index*/);
+                                                  heat_cut_dof_idx /*dof_no*/,
+                                                  heat_quad_idx /*quad_no*/,
+                                                  0 /*selected component*/,
+                                                  cell_category /*active_fe_index*/);
         std::unique_ptr<DomainEval<>> T_eval_cell_l;
         if (evapor_cooling or do_solidification)
           T_eval_cell_l = std::make_unique<DomainEval<>>(eval_cell_l);
 
         PointEval                    eval_subdomain_l(*mapping_info_cells[0],
-                                   reference_finite_element_heat,
-                                   0 /*selected component*/,
-                                   true /*force_lexicographic_numbering*/);
+                                                      reference_finite_element_heat,
+                                                      0 /*selected component*/,
+                                                      true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<>> T_eval_subdomain_l;
         if (do_solidification)
           T_eval_subdomain_l =
@@ -1177,9 +1177,9 @@ namespace MeltPoolDG::Heat
                                              true /*force_lexicographic_numbering*/);
 
         PointEval                    eval_interface_l(mapping_info_surface,
-                                   reference_finite_element_heat,
-                                   0 /*selected component*/,
-                                   true /*force_lexicographic_numbering*/);
+                                                      reference_finite_element_heat,
+                                                      0 /*selected component*/,
+                                                      true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<>> T_eval_interface_l;
         if (evapor_cooling)
           T_eval_interface_l =
@@ -1189,18 +1189,18 @@ namespace MeltPoolDG::Heat
                                           true /*force_lexicographic_numbering*/);
 
         DomainEval                    eval_cell_g(matrix_free,
-                               heat_cut_dof_idx /*dof_no*/,
-                               heat_quad_idx /*quad_no*/,
-                               1 /*selected component*/,
-                               cell_category /*active_fe_index*/);
+                                                  heat_cut_dof_idx /*dof_no*/,
+                                                  heat_quad_idx /*quad_no*/,
+                                                  1 /*selected component*/,
+                                                  cell_category /*active_fe_index*/);
         std::unique_ptr<DomainEval<>> T_eval_cell_g;
         if (evapor_cooling)
           T_eval_cell_g = std::make_unique<DomainEval<>>(eval_cell_g);
 
         PointEval                       eval_subdomain_g(*mapping_info_cells[1],
-                                   reference_finite_element_heat,
-                                   0 /*selected component*/,
-                                   true /*force_lexicographic_numbering*/);
+                                                         reference_finite_element_heat,
+                                                         0 /*selected component*/,
+                                                         true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<dim>> vel_eval_subdomain_g;
         if (vel_eval)
           vel_eval_subdomain_g =
@@ -1210,9 +1210,9 @@ namespace MeltPoolDG::Heat
                                              true /*force_lexicographic_numbering*/);
 
         PointEval                    eval_interface_g(mapping_info_surface,
-                                   reference_finite_element_heat,
-                                   0 /*selected component*/,
-                                   true /*force_lexicographic_numbering*/);
+                                                      reference_finite_element_heat,
+                                                      0 /*selected component*/,
+                                                      true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<>> T_eval_interface_g;
         if (evapor_cooling)
           T_eval_interface_g =
@@ -1422,10 +1422,10 @@ namespace MeltPoolDG::Heat
     if (cell_category == CutUtil::CellCategory::liquid)
       {
         DomainEval   T_new_eval_l(matrix_free,
-                                heat_cut_dof_idx /*dof_no*/,
-                                heat_quad_idx /*quad_no*/,
-                                0 /*selected component*/,
-                                cell_category /*active_fe_index*/);
+                                  heat_cut_dof_idx /*dof_no*/,
+                                  heat_quad_idx /*quad_no*/,
+                                  0 /*selected component*/,
+                                  cell_category /*active_fe_index*/);
         DomainEval<> T_old_eval_l(T_new_eval_l);
 
         for (unsigned int cell_batch = cell_batch_range.first; cell_batch < cell_batch_range.second;
@@ -1473,10 +1473,10 @@ namespace MeltPoolDG::Heat
     else if (cell_category == CutUtil::CellCategory::gas and heat_data.cut.two_phase)
       {
         DomainEval    T_new_eval_g(matrix_free,
-                                heat_cut_dof_idx /*dof_no*/,
-                                heat_quad_idx /*quad_no*/,
-                                1 /*selected component*/,
-                                cell_category /*active_fe_index*/);
+                                   heat_cut_dof_idx /*dof_no*/,
+                                   heat_quad_idx /*quad_no*/,
+                                   1 /*selected component*/,
+                                   cell_category /*active_fe_index*/);
         DomainEval<1> T_old_eval_g(T_new_eval_g);
 
         for (unsigned int cell_batch = cell_batch_range.first; cell_batch < cell_batch_range.second;
@@ -1521,20 +1521,20 @@ namespace MeltPoolDG::Heat
     else if (cell_category == CutUtil::CellCategory::intersected and not heat_data.cut.two_phase)
       {
         // use FEEvaluation and FEPointEvaluation in combination for intersected cells
-        DomainEval                      T_new_eval_cell_l(matrix_free,
-                                     heat_cut_dof_idx /*dof_no*/,
-                                     heat_quad_idx /*quad_no*/,
-                                     0 /*selected component*/,
-                                     cell_category /*active_fe_index*/);
-        DomainEval<1>                   T_old_eval_cell_l(T_new_eval_cell_l);
-        PointEval                       T_new_eval_subdomain_l(*mapping_info_cells[0],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
-        PointEval                       T_old_eval_subdomain_l(*mapping_info_cells[0],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
+        DomainEval    T_new_eval_cell_l(matrix_free,
+                                        heat_cut_dof_idx /*dof_no*/,
+                                        heat_quad_idx /*quad_no*/,
+                                        0 /*selected component*/,
+                                        cell_category /*active_fe_index*/);
+        DomainEval<1> T_old_eval_cell_l(T_new_eval_cell_l);
+        PointEval     T_new_eval_subdomain_l(*mapping_info_cells[0],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
+        PointEval     T_old_eval_subdomain_l(*mapping_info_cells[0],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<dim>> vel_eval_subdomain_l;
         std::unique_ptr<PointEval<dim>> vel_old_eval_subdomain_l;
         if (vel_eval)
@@ -1551,9 +1551,9 @@ namespace MeltPoolDG::Heat
                                                true /*force_lexicographic_numbering*/);
           }
         PointEval                    T_new_eval_interface_l(mapping_info_surface,
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
+                                                            reference_finite_element_heat,
+                                                            0 /*selected component*/,
+                                                            true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<>> T_old_eval_interface_l;
         if (evapor_cooling)
           T_old_eval_interface_l =
@@ -1689,20 +1689,20 @@ namespace MeltPoolDG::Heat
     else if (cell_category == CutUtil::CellCategory::intersected and heat_data.cut.two_phase)
       {
         // use FEEvaluation and FEPointEvaluation in combination for intersected cells
-        DomainEval                      T_new_eval_cell_l(matrix_free,
-                                     heat_cut_dof_idx /*dof_no*/,
-                                     heat_quad_idx /*quad_no*/,
-                                     0 /*selected component*/,
-                                     cell_category /*active_fe_index*/);
-        DomainEval<1>                   T_old_eval_cell_l(T_new_eval_cell_l);
-        PointEval                       T_new_eval_subdomain_l(*mapping_info_cells[0],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
-        PointEval                       T_old_eval_subdomain_l(*mapping_info_cells[0],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
+        DomainEval    T_new_eval_cell_l(matrix_free,
+                                        heat_cut_dof_idx /*dof_no*/,
+                                        heat_quad_idx /*quad_no*/,
+                                        0 /*selected component*/,
+                                        cell_category /*active_fe_index*/);
+        DomainEval<1> T_old_eval_cell_l(T_new_eval_cell_l);
+        PointEval     T_new_eval_subdomain_l(*mapping_info_cells[0],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
+        PointEval     T_old_eval_subdomain_l(*mapping_info_cells[0],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<dim>> vel_eval_subdomain_l;
         std::unique_ptr<PointEval<dim>> vel_old_eval_subdomain_l;
         if (vel_eval)
@@ -1718,28 +1718,28 @@ namespace MeltPoolDG::Heat
                                                0 /*selected component*/,
                                                true /*force_lexicographic_numbering*/);
           }
-        PointEval                       T_new_eval_interface_l(mapping_info_surface,
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
-        PointEval                       T_old_eval_interface_l(mapping_info_surface,
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
-        DomainEval                      T_new_eval_cell_g(matrix_free,
-                                     heat_cut_dof_idx /*dof_no*/,
-                                     heat_quad_idx /*quad_no*/,
-                                     1 /*selected component*/,
-                                     cell_category /*active_fe_index*/);
-        DomainEval<1>                   T_old_eval_cell_g(T_new_eval_cell_g);
-        PointEval                       T_new_eval_subdomain_g(*mapping_info_cells[1],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
-        PointEval                       T_old_eval_subdomain_g(*mapping_info_cells[1],
-                                         reference_finite_element_heat,
-                                         0 /*selected component*/,
-                                         true /*force_lexicographic_numbering*/);
+        PointEval     T_new_eval_interface_l(mapping_info_surface,
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
+        PointEval     T_old_eval_interface_l(mapping_info_surface,
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
+        DomainEval    T_new_eval_cell_g(matrix_free,
+                                        heat_cut_dof_idx /*dof_no*/,
+                                        heat_quad_idx /*quad_no*/,
+                                        1 /*selected component*/,
+                                        cell_category /*active_fe_index*/);
+        DomainEval<1> T_old_eval_cell_g(T_new_eval_cell_g);
+        PointEval     T_new_eval_subdomain_g(*mapping_info_cells[1],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
+        PointEval     T_old_eval_subdomain_g(*mapping_info_cells[1],
+                                             reference_finite_element_heat,
+                                             0 /*selected component*/,
+                                             true /*force_lexicographic_numbering*/);
         std::unique_ptr<PointEval<dim>> vel_eval_subdomain_g;
         std::unique_ptr<PointEval<dim>> vel_old_eval_subdomain_g;
         if (vel_eval)
@@ -1914,13 +1914,13 @@ namespace MeltPoolDG::Heat
                   {
                     const auto &conductivity_g = material.get_data().gas.thermal_conductivity;
                     const auto  cv_g           = material.get_data().gas.density *
-                                      material.get_data().gas.specific_heat_capacity;
-                    const auto vel     = vel_eval_subdomain_g ?
-                                           vel_eval_subdomain_g->get_value(q_batch) :
-                                           typename DomainEval<dim>::value_type();
-                    const auto vel_old = vel_old_eval_subdomain_g ?
-                                           vel_old_eval_subdomain_g->get_value(q_batch) :
-                                           typename DomainEval<dim>::value_type();
+                                                 material.get_data().gas.specific_heat_capacity;
+                    const auto  vel            = vel_eval_subdomain_g ?
+                                                   vel_eval_subdomain_g->get_value(q_batch) :
+                                                   typename DomainEval<dim>::value_type();
+                    const auto  vel_old        = vel_old_eval_subdomain_g ?
+                                                   vel_old_eval_subdomain_g->get_value(q_batch) :
+                                                   typename DomainEval<dim>::value_type();
                     internal::residual_domain_integral(T_new_eval_subdomain_g,
                                                        T_old_eval_subdomain_g,
                                                        conductivity_g,
@@ -2198,9 +2198,9 @@ namespace MeltPoolDG::Heat
       vel_eval = std::make_unique<DomainEval<dim>>(matrix_free, vel_dof_idx, heat_quad_idx);
 
     PointEval                    eval_subdomain_l(*mapping_info_cells[0],
-                               reference_finite_element_heat,
-                               0 /*selected component*/,
-                               true /*force_lexicographic_numbering*/);
+                                                  reference_finite_element_heat,
+                                                  0 /*selected component*/,
+                                                  true /*force_lexicographic_numbering*/);
     std::unique_ptr<PointEval<>> T_eval_subdomain_l;
     if (do_solidification)
       T_eval_subdomain_l = std::make_unique<PointEval<>>(*mapping_info_cells[0],
@@ -2216,9 +2216,9 @@ namespace MeltPoolDG::Heat
                                          true /*force_lexicographic_numbering*/);
 
     PointEval                    eval_interface_l(mapping_info_surface,
-                               reference_finite_element_heat,
-                               0 /*selected component*/,
-                               true /*force_lexicographic_numbering*/);
+                                                  reference_finite_element_heat,
+                                                  0 /*selected component*/,
+                                                  true /*force_lexicographic_numbering*/);
     std::unique_ptr<PointEval<>> T_eval_interface_l;
     if (evapor_cooling)
       T_eval_interface_l = std::make_unique<PointEval<>>(mapping_info_surface,
@@ -2443,16 +2443,16 @@ namespace MeltPoolDG::Heat
       const auto              face_category = matrix_free.get_face_range_category(face_range);
       const CutUtil::FaceType face_type     = CutUtil::get_face_type(face_category);
 
-      if (face_type == CutUtil::FaceType ::intersected_face or
-          face_type == CutUtil::FaceType ::mixed_face_liquid_intersected or
-          face_type == CutUtil::FaceType ::mixed_face_intersected_liquid)
+      if (face_type == CutUtil::FaceType::intersected_face or
+          face_type == CutUtil::FaceType::mixed_face_liquid_intersected or
+          face_type == CutUtil::FaceType::mixed_face_intersected_liquid)
         {
           emplace_face_eval(0);
           emplace_face_eval(1);
         }
-      if ((face_type == CutUtil::FaceType ::intersected_face or
-           face_type == CutUtil::FaceType ::mixed_face_gas_intersected or
-           face_type == CutUtil::FaceType ::mixed_face_intersected_gas) and
+      if ((face_type == CutUtil::FaceType::intersected_face or
+           face_type == CutUtil::FaceType::mixed_face_gas_intersected or
+           face_type == CutUtil::FaceType::mixed_face_intersected_gas) and
           heat_data.cut.two_phase)
         {
           emplace_face_eval(2);
@@ -2475,9 +2475,9 @@ namespace MeltPoolDG::Heat
       const auto              face_category = matrix_free.get_face_category(face_batch);
       const CutUtil::FaceType face_type     = CutUtil::get_face_type(face_category);
 
-      if (face_type == CutUtil::FaceType ::intersected_face or
-          face_type == CutUtil::FaceType ::mixed_face_liquid_intersected or
-          face_type == CutUtil::FaceType ::mixed_face_intersected_liquid)
+      if (face_type == CutUtil::FaceType::intersected_face or
+          face_type == CutUtil::FaceType::mixed_face_liquid_intersected or
+          face_type == CutUtil::FaceType::mixed_face_intersected_liquid)
         {
           eval_minus_l.evaluate(evaluate_gradients);
           eval_plus_l.evaluate(evaluate_gradients);
@@ -2496,9 +2496,9 @@ namespace MeltPoolDG::Heat
           eval_minus_l.integrate(evaluate_gradients);
           eval_plus_l.integrate(evaluate_gradients);
         }
-      if ((face_type == CutUtil::FaceType ::intersected_face or
-           face_type == CutUtil::FaceType ::mixed_face_gas_intersected or
-           face_type == CutUtil::FaceType ::mixed_face_intersected_gas) and
+      if ((face_type == CutUtil::FaceType::intersected_face or
+           face_type == CutUtil::FaceType::mixed_face_gas_intersected or
+           face_type == CutUtil::FaceType::mixed_face_intersected_gas) and
           heat_data.cut.two_phase)
         {
           const int eval_idx = evaluators.size() == 4 ? 2 : 0;

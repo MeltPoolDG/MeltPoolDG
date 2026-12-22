@@ -585,10 +585,10 @@ main(int argc, char *argv[])
 
       // Initialize coarse-grid solver (CG with AMG)
       ReductionControl       coarse_grid_solver_control(params.coarse_solver.maxiter,
-                                                  params.coarse_solver.abstol,
-                                                  params.coarse_solver.reltol,
-                                                  false,
-                                                  false);
+                                                        params.coarse_solver.abstol,
+                                                        params.coarse_solver.reltol,
+                                                        false,
+                                                        false);
       SolverCG<VectorTypeMG> coarse_grid_solver(coarse_grid_solver_control);
 
       std::unique_ptr<MGCoarseGridBase<VectorTypeMG>> mg_coarse;

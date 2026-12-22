@@ -40,12 +40,8 @@ namespace MeltPoolDG
   template <typename T, int dim>
   concept PointOutputType =
     requires(const T &point_data, dealii::Point<dim> &point, double *properties) {
-      {
-        T::get_property_names_and_component_interpretation()
-      } -> std::same_as<PropertyInfo>;
-      {
-        point_data.fill_output(point, properties)
-      } -> std::same_as<void>;
+      { T::get_property_names_and_component_interpretation() } -> std::same_as<PropertyInfo>;
+      { point_data.fill_output(point, properties) } -> std::same_as<void>;
     };
 
   template <int dim, typename number>
@@ -144,8 +140,8 @@ namespace MeltPoolDG
     void
     serialize(Archive &ar, const unsigned int /*version*/)
     {
-      ar &vector_times_and_names;
-      ar &time_at_last_output;
+      ar & vector_times_and_names;
+      ar & time_at_last_output;
     }
 
     void

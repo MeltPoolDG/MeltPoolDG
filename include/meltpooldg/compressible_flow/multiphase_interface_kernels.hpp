@@ -89,8 +89,8 @@ namespace MeltPoolDG::Multiphase
                                             ConservedVariablesType,
                                             ConservedVariablesGradType>
   inline DEAL_II_ALWAYS_INLINE //
-    std::
-      tuple<ConservedVariablesGradType, ConservedVariablesGradType, dealii::VectorizedArray<number>>
+      std::
+        tuple<ConservedVariablesGradType, ConservedVariablesGradType, dealii::VectorizedArray<number>>
       calculate_convective_interface_flux_HLLP0(
         const DofStateView                                            &liquid_state,
         const DofStateView                                            &gas_state,
@@ -169,14 +169,14 @@ namespace MeltPoolDG::Multiphase
     std::array<dealii::VectorizedArray<number>, 2> numerator;
     std::array<dealii::VectorizedArray<number>, 2> denominator;
 
-    numerator[liquid] = tmp_2[gas] *
-                          (tmp_1[liquid] * shock_speed[liquid] - tmp_1[gas] * shock_speed[gas]) /
-                          (1. - tmp_1[gas]) -
-                        I_hat[liquid] - delta_p + I_hat[gas];
-    numerator[gas] = tmp_2[liquid] *
-                       (tmp_1[gas] * shock_speed[gas] - tmp_1[liquid] * shock_speed[liquid]) /
-                       (1. - tmp_1[liquid]) -
-                     I_hat[gas] + delta_p + I_hat[liquid];
+    numerator[liquid]   = tmp_2[gas] *
+                            (tmp_1[liquid] * shock_speed[liquid] - tmp_1[gas] * shock_speed[gas]) /
+                            (1. - tmp_1[gas]) -
+                          I_hat[liquid] - delta_p + I_hat[gas];
+    numerator[gas]      = tmp_2[liquid] *
+                            (tmp_1[gas] * shock_speed[gas] - tmp_1[liquid] * shock_speed[liquid]) /
+                            (1. - tmp_1[liquid]) -
+                          I_hat[gas] + delta_p + I_hat[liquid];
     denominator[liquid] = tmp_2[liquid] - (1. - tmp_1[liquid]) / (1. - tmp_1[gas]) * tmp_2[gas];
     denominator[gas]    = tmp_2[gas] - (1. - tmp_1[gas]) / (1. - tmp_1[liquid]) * tmp_2[liquid];
 

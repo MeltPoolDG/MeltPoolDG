@@ -124,8 +124,8 @@ namespace MeltPoolDG::RadiativeTransport
     void
     serialize(Archive &ar, const unsigned int /*version*/)
     {
-      ar &absorbed_ray.origin &absorbed_ray.direction &absorbed_ray.energy &absorbed_ray
-        .id &reflection                                                    &cell_index;
+      ar & absorbed_ray.origin & absorbed_ray.direction & absorbed_ray.energy & absorbed_ray.id &
+        reflection & cell_index;
     }
   };
 

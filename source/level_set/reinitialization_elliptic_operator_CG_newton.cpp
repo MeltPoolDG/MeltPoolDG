@@ -52,9 +52,9 @@ namespace MeltPoolDG::LevelSet
                                                            reinit_quad_idx);
         FECellIntegrator<dim, 1, number> cell_eval(matrix_free, ls_dof_idx, reinit_quad_idx);
         PointEvaluationType              interface_penalty_surface(mapping_info_surface,
-                                                      fe_point_level_set,
-                                                      0,
-                                                      true);
+                                                                   fe_point_level_set,
+                                                                   0,
+                                                                   true);
 
         FECellIntegrator<dim, 1, number> phi_old(matrix_free, this->dof_idx, reinit_quad_idx);
 
@@ -170,9 +170,9 @@ namespace MeltPoolDG::LevelSet
         FECellIntegrator<dim, 1, number> cell_eval(matrix_free, ls_dof_idx, reinit_quad_idx);
         FECellIntegrator<dim, 1, number> phi_old(matrix_free, ls_dof_idx, reinit_quad_idx);
         PointEvaluationType              interface_penalty_surface(mapping_info_surface,
-                                                      fe_point_level_set,
-                                                      0,
-                                                      true);
+                                                                   fe_point_level_set,
+                                                                   0,
+                                                                   true);
 
         for (unsigned int cell_batch = cell_range.first; cell_batch < cell_range.second;
              ++cell_batch)
@@ -289,9 +289,9 @@ namespace MeltPoolDG::LevelSet
                                                            this->dof_idx,
                                                            reinit_quad_idx);
         PointEvaluationType              interface_penalty_surface(mapping_info_surface,
-                                                      fe_point_level_set,
-                                                      0,
-                                                      true);
+                                                                   fe_point_level_set,
+                                                                   0,
+                                                                   true);
 
         FECellIntegrator<dim, 1, number> phi_old(matrix_free, this->dof_idx, reinit_quad_idx);
         phi_old.reinit(cell_batch);
@@ -325,9 +325,9 @@ namespace MeltPoolDG::LevelSet
                                                            this->dof_idx,
                                                            reinit_quad_idx);
         PointEvaluationType              interface_penalty_surface(mapping_info_surface,
-                                                      fe_point_level_set,
-                                                      0,
-                                                      true);
+                                                                   fe_point_level_set,
+                                                                   0,
+                                                                   true);
 
         FECellIntegrator<dim, 1, number> phi_old(matrix_free, this->dof_idx, reinit_quad_idx);
         phi_old.reinit(cell_batch);

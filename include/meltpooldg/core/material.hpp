@@ -564,7 +564,8 @@ namespace MeltPoolDG
       const MaterialParameterValues<number, number>                          scalar_parameters;
       const MaterialParameterValues<dealii::VectorizedArray<number>, number> vectorized_parameters;
 
-      constexpr operator const MaterialParameterValues<number, number> &() const;
+      constexpr
+      operator const MaterialParameterValues<number, number> &() const;
 
       constexpr
       operator const MaterialParameterValues<dealii::VectorizedArray<number>, number> &() const;

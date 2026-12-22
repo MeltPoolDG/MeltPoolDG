@@ -99,10 +99,10 @@ namespace MeltPoolDG::RadiativeTransport
                              laser_direction,
                              rte_data.absorptivity_gradient_based_data.avoid_div_zero_constant));
 
-                scalar advec_term = -rte_data.pseudo_time_stepping.advection_term_scaling *
-                                    scalar_product(laser_direction, last_grad_I);
-                scalar diffu_term = rte_data.pseudo_time_stepping.diffusion_term_scaling *
-                                    last_intensity_vals.get_laplacian(q_index);
+                scalar advec_term        = -rte_data.pseudo_time_stepping.advection_term_scaling *
+                                           scalar_product(laser_direction, last_grad_I);
+                scalar diffu_term        = rte_data.pseudo_time_stepping.diffusion_term_scaling *
+                                           last_intensity_vals.get_laplacian(q_index);
                 scalar scalar_submission = advec_term - mu_A * last_I + diffu_term;
 
                 last_intensity_vals.submit_value(last_I + this->time_increment * scalar_submission,

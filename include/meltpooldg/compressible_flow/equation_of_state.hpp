@@ -22,15 +22,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept EOSIsConservativeValueView = requires(const T v) {
-    {
-      v.density()
-    };
-    {
-      v.velocity()
-    };
-    {
-      v.total_energy()
-    };
+    { v.density() };
+    { v.velocity() };
+    { v.total_energy() };
   };
 
   /**
@@ -39,15 +33,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept EOSIsPrimitiveValueView = requires(const T v) {
-    {
-      v.pressure()
-    };
-    {
-      v.velocity()
-    };
-    {
-      v.temperature()
-    };
+    { v.pressure() };
+    { v.velocity() };
+    { v.temperature() };
   };
 
   /**
@@ -56,15 +44,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept EOSIsWritableConservativeValueView = requires(T v) {
-    {
-      v.density() = v.density()
-    };
-    {
-      v.momentum(0) = v.momentum(0)
-    };
-    {
-      v.total_energy() = v.total_energy()
-    };
+    { v.density() = v.density() };
+    { v.momentum(0) = v.momentum(0) };
+    { v.total_energy() = v.total_energy() };
   };
 
   /**
@@ -73,15 +55,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept EOSIsWritablePrimitiveValueView = requires(T v) {
-    {
-      v.pressure() = v.pressure()
-    };
-    {
-      v.velocity(0) = v.velocity(0)
-    };
-    {
-      v.temperature() = v.temperature()
-    };
+    { v.pressure() = v.pressure() };
+    { v.velocity(0) = v.velocity(0) };
+    { v.temperature() = v.temperature() };
   };
 
   /**
@@ -90,15 +66,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept EOSIsGradientView = requires(const T g) {
-    {
-      g.grad_density()
-    };
-    {
-      g.grad_velocity()
-    };
-    {
-      g.grad_total_energy()
-    };
+    { g.grad_density() };
+    { g.grad_velocity() };
+    { g.grad_total_energy() };
   };
 
   /**
@@ -107,12 +77,8 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept IdealGasIsMaterialView = requires(const T m) {
-    {
-      m.heat_capacity_ratio()
-    };
-    {
-      m.specific_gas_constant()
-    };
+    { m.heat_capacity_ratio() };
+    { m.specific_gas_constant() };
   };
 
   /**
@@ -121,15 +87,9 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept StiffenedGasIsMaterialView = requires(const T m) {
-    {
-      m.heat_capacity_ratio()
-    };
-    {
-      m.specific_isobaric_heat()
-    };
-    {
-      m.stiffening_pressure()
-    };
+    { m.heat_capacity_ratio() };
+    { m.specific_isobaric_heat() };
+    { m.stiffening_pressure() };
   };
 
   /**
@@ -138,21 +98,11 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept NobleAbelStiffenedGasIsMaterialView = requires(const T m) {
-    {
-      m.heat_capacity_ratio()
-    };
-    {
-      m.specific_isobaric_heat()
-    };
-    {
-      m.stiffening_pressure()
-    };
-    {
-      m.heat_bound()
-    };
-    {
-      m.covolume()
-    };
+    { m.heat_capacity_ratio() };
+    { m.specific_isobaric_heat() };
+    { m.stiffening_pressure() };
+    { m.heat_bound() };
+    { m.covolume() };
   };
 
   /**
@@ -161,18 +111,10 @@ namespace MeltPoolDG::Flow
    */
   template <typename T>
   concept WeaklyCompressibleIsMaterialView = requires(const T m) {
-    {
-      m.specific_isochoric_heat()
-    };
-    {
-      m.reference_state_sound_speed()
-    };
-    {
-      m.reference_state_density()
-    };
-    {
-      m.reference_state_pressure()
-    };
+    { m.specific_isochoric_heat() };
+    { m.reference_state_sound_speed() };
+    { m.reference_state_density() };
+    { m.reference_state_pressure() };
   };
 
   struct IdealGasEOS

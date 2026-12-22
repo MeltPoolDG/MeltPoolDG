@@ -62,7 +62,7 @@ namespace MeltPoolDG::RadiativeTransport
       const typename Triangulation<dim>::cell_iterator &cell, // Cell that contains the point
       const Vector<number> &cell_values, // unknown values on the element as returned by
                                          // cell->get_dof_values(global_vector, solution_values)
-      const Point<dim> &p,               // Evaluation point in real coordinates
+      const Point<dim>     &p,           // Evaluation point in real coordinates
       const dealii::MappingQGeneric<dim>
         &mapping // mapping used to transform p to the reference cell
     )
@@ -80,9 +80,9 @@ namespace MeltPoolDG::RadiativeTransport
     level_set_gradient(
       FEPointEvaluation<1, dim, dim, number> &evaluator, // Gradient evaluator for the level set FE
       const typename Triangulation<dim>::cell_iterator &cell, // Cell that contains the point
-      const Vector<number> &cell_values,     // unknown values on the element as returned by
-                                             // cell->get_dof_values(global_vector, solution_values)
-      const Point<dim>                   &p, // Evaluation point in real coordinates
+      const Vector<number> &cell_values, // unknown values on the element as returned by
+                                         // cell->get_dof_values(global_vector, solution_values)
+      const Point<dim>     &p,           // Evaluation point in real coordinates
       const dealii::MappingQGeneric<dim> &mapping // Evaluation point in real coordinates
     )
     {

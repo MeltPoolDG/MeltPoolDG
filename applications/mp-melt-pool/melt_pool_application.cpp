@@ -1047,9 +1047,9 @@ namespace MeltPoolDG
           evaporation_operation->register_surface_mesh(
             level_set_operation->get_surface_mesh_info());
 
-          // Create a modified viscous stress-strain relation in case of an existing evaporation
-          // mass source term, such that div(u)!=0. This material law will be only evaluated if the
-          // parameter "constitutive type" is set to "user defined" in the Navier-Stokes section.
+        // Create a modified viscous stress-strain relation in case of an existing evaporation
+        // mass source term, such that div(u)!=0. This material law will be only evaluated if the
+        // parameter "constitutive type" is set to "user defined" in the Navier-Stokes section.
 #ifdef MPDG_ENABLE_ADAFLO
         if (param.adaflo_params.params.constitutive_type ==
             adaflo::FlowParameters::ConstitutiveType::user_defined)
@@ -1369,7 +1369,7 @@ namespace MeltPoolDG
     if (laser_operation)
       laser_operation->distribute_dofs(param.base.fe);
 
-      // initialize the flow operation class
+    // initialize the flow operation class
 #ifdef MPDG_ENABLE_ADAFLO
     dynamic_cast<Flow::AdafloWrapper<dim, number> *>(flow_operation.get())->reinit_1();
     flow_velocity_constraints_no_solid.copy_from(flow_operation->get_constraints_velocity());
@@ -2139,13 +2139,13 @@ namespace MeltPoolDG
             Quadrature<dim> quadrature(quadrature_1d);
 
             FEValues<dim>               ls_values(scratch_data->get_mapping(),
-                                    scratch_data->get_fe(ls_dof_idx),
-                                    quadrature,
-                                    update_values);
+                                                  scratch_data->get_fe(ls_dof_idx),
+                                                  quadrature,
+                                                  update_values);
             FEValues<dim>               vel_values(scratch_data->get_mapping(),
-                                     scratch_data->get_fe(vel_dof_idx),
-                                     quadrature,
-                                     update_values);
+                                                   scratch_data->get_fe(vel_dof_idx),
+                                                   quadrature,
+                                                   update_values);
             std::vector<Tensor<1, dim>> vel_vals(quadrature.size());
 
             // solution variables

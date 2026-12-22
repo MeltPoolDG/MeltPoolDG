@@ -177,7 +177,7 @@ namespace MeltPoolDG::LevelSet::Tools
             dealii::FEValues<dim == 1 ? 1 : dim - 1, dim>   fe_eval(
               simplex_mapping,
               fe,
-              dealii::Quadrature < dim == 1 ? 1 : dim - 1 > (fe_simplex.get_unit_support_points()),
+              dealii::Quadrature<dim == 1 ? 1 : dim - 1>(fe_simplex.get_unit_support_points()),
               dealii::update_quadrature_points);
 
             // loop over all cells ...

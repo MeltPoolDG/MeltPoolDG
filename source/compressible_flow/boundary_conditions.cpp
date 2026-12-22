@@ -215,11 +215,11 @@ namespace MeltPoolDG::CompressibleFlow
         grad_w_p = -grad_w_m;
         // Dirichlet
         const unsigned int component_offset = is_gas_phase ? 0 : 1;
-        w_p[dim + 1]                        = get_boundary_value(boundary_id,
-                                          BoundaryType::subsonic_outflow_fixed_energy,
-                                          q_point,
-                                          component_offset);
-        grad_w_p[dim + 1]                   = grad_w_m[dim + 1];
+        w_p[dim + 1]      = get_boundary_value(boundary_id,
+                                               BoundaryType::subsonic_outflow_fixed_energy,
+                                               q_point,
+                                               component_offset);
+        grad_w_p[dim + 1] = grad_w_m[dim + 1];
       }
     else
       {
@@ -340,12 +340,12 @@ namespace MeltPoolDG::CompressibleFlow
           p_dyn += w_m[i] * w_m[i];
 
         p_dyn /= (w_m[0] * 2.);
-        w_p[dim + 1] = get_boundary_value(boundary_id,
-                                          BoundaryType::subsonic_outflow_fixed_pressure,
-                                          q_point,
-                                          0) /
-                         (gamma - 1.) +
-                       p_dyn;
+        w_p[dim + 1]            = get_boundary_value(boundary_id,
+                                                     BoundaryType::subsonic_outflow_fixed_pressure,
+                                                     q_point,
+                                                     0) /
+                                    (gamma - 1.) +
+                                  p_dyn;
         grad_w_p[dim + 1]       = grad_w_m[dim + 1];
         grad_delta_w_p[dim + 1] = grad_delta_w_m[dim + 1];
 
@@ -390,9 +390,9 @@ namespace MeltPoolDG::CompressibleFlow
         for (unsigned i = 0; i < n_conserved_variables<dim>; ++i)
           {
             w_p[i]       = get_boundary_value(boundary_id,
-                                        BoundaryType::combined_inflow_no_slip_wall,
-                                        q_point,
-                                        i);
+                                              BoundaryType::combined_inflow_no_slip_wall,
+                                              q_point,
+                                              i);
             delta_w_p[i] = 0.;
           }
 

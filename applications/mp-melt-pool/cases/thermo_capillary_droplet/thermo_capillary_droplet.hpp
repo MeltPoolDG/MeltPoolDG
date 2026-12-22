@@ -360,7 +360,7 @@ namespace MeltPoolDG::Simulation::ThermoCapillaryDroplet
             dealii::update_quadrature_points | dealii::update_JxW_values | dealii::update_values);
 
           const dealii::FEValuesExtractors::Vector velocities(0);
-          dealii::FEValues<dim>                    vel_eval(generic_data_out.get_mapping(),
+          dealii::FEValues<dim> vel_eval(generic_data_out.get_mapping(),
                                          velocity_dof_handler.get_fe(),
                                          dealii::QGauss<dim>(
                                            level_set_dof_handler.get_fe().tensor_degree() + 1),

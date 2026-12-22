@@ -195,8 +195,8 @@ namespace MeltPoolDG::LevelSet
                                                          normal_dof_idx,
                                                          curv_quad_idx);
         FECellIntegrator<dim, 1, number>   level_set(scratch_data.get_matrix_free(),
-                                                   ls_dof_idx,
-                                                   curv_quad_idx);
+                                                     ls_dof_idx,
+                                                     curv_quad_idx);
 
         for (unsigned int cell = macro_cells.first; cell < macro_cells.second; ++cell)
           {

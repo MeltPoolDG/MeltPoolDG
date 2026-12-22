@@ -215,7 +215,7 @@ namespace MeltPoolDG::LevelSet
             const auto u_plus_normal_grad  = eval_plus.get_normal_derivative(q);
 
             const auto average   = 0.5 * (diffusitivity_minus * u_minus_normal_grad +
-                                        diffusitivity_plus * u_plus_normal_grad);
+                                          diffusitivity_plus * u_plus_normal_grad);
             const auto SIPG_term = 0.5 * (u_minus - u_plus);
 
 
@@ -266,7 +266,7 @@ namespace MeltPoolDG::LevelSet
             const auto u_plus_normal_grad  = u_minus_normal_grad;
 
             const auto average   = 0.5 * (diffusitivity_minus * u_minus_normal_grad +
-                                        diffusitivity_plus * u_plus_normal_grad);
+                                          diffusitivity_plus * u_plus_normal_grad);
             const auto SIPG_term = 0.5 * (u_minus - u_plus);
 
 

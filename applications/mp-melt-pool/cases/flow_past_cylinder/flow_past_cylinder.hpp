@@ -57,8 +57,8 @@ namespace MeltPoolDG::Simulation::FlowPastCylinder
       const double Um          = (dim == 2 ? 1.5 : 2.25);
       const double H           = 0.41;
       double       coefficient = dealii::Utilities::fixed_power<dim - 1>(4.) * Um /
-                           dealii::Utilities::fixed_power<2 * dim - 2>(H);
-      values(0) = coefficient * p[1] * (H - p[1]);
+                                 dealii::Utilities::fixed_power<2 * dim - 2>(H);
+      values(0)                = coefficient * p[1] * (H - p[1]);
       if (dim == 3)
         values(0) *= p[2] * (H - p[2]);
       if (fluctuating)

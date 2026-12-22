@@ -467,8 +467,8 @@ namespace MeltPoolDG::CompressibleFlow
                 }
               dealii::VectorizedArray<number> rho_inv = 1. / w_q[0];
               dealii::VectorizedArray<number> lin_c   = delta_w_q[0] / (2.0 * c) * material.gamma *
-                                                      rho_inv * rho_inv * rs_div_c *
-                                                      (rho_inv * m_q * m_q - w_q[dim + 1]);
+                                                        rho_inv * rho_inv * rs_div_c *
+                                                        (rho_inv * m_q * m_q - w_q[dim + 1]);
               lin_c -= material.gamma / (2.0 * c) * rho_inv * rho_inv * rs_div_c * m_q * delta_m_q;
               lin_c += material.gamma / (2.0 * c) * rho_inv * rs_div_c * delta_w_q[dim + 1];
               return lin_c;

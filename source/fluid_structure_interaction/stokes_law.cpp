@@ -43,7 +43,7 @@ MeltPoolDG::StokesLawSphericalParticleForce<dim, number, ObstacleType, n_species
   for (DEMParticleAccessor<dim, number> &particle : obstacle_field.locally_owned_particle_range())
     {
       dealii::FEPointEvaluation<CompressibleFlow::n_conserved_variables<dim, n_species>, dim>
-                                 fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
+        fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
                       matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
                       dealii::UpdateFlags::update_values);
       dealii::Point<dim, number> coordinates_on_unit_cell =
@@ -111,7 +111,7 @@ MeltPoolDG::StokesLawFluidForce<dim, number, ObstacleType, n_species>::value(
             {
               dealii::FEPointEvaluation<CompressibleFlow::n_conserved_variables<dim, n_species>,
                                         dim>
-                                         fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
+                fe_point_eval(*matrix_free.mf.get_mapping_info().mapping,
                               matrix_free.mf.get_dof_handler(matrix_free.dof_idx).get_fe(),
                               dealii::UpdateFlags::update_values);
               dealii::Point<dim, number> coordinates_on_unit_cell =

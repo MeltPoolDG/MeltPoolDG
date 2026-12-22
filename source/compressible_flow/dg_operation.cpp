@@ -391,8 +391,8 @@ namespace MeltPoolDG::CompressibleFlow
                                           const FEFaceIntegrator<dim, dim + 2, number> &phi_m,
                                           const FEFaceIntegrator<dim, dim + 2, number> &phi_p,
                                           const unsigned                                q_index) {
-      const std::pair<ConservedVariables, ConservedVariables> w_q       = {phi_m.get_value(q_index),
-                                                                           phi_p.get_value(q_index)};
+      const std::pair<ConservedVariables, ConservedVariables> w_q = {phi_m.get_value(q_index),
+                                                                     phi_p.get_value(q_index)};
       const std::pair<ConservedVariables, ConservedVariables> delta_w_q = {
         delta_phi_m.get_value(q_index), delta_phi_p.get_value(q_index)};
 
