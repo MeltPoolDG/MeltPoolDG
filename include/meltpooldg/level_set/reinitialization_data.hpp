@@ -29,7 +29,16 @@ namespace MeltPoolDG::LevelSet
 
   BETTER_ENUM(HyperbolicWeightingFunctionType, char, smoothed_signum, initial_levelset)
 
-  BETTER_ENUM(ModelType, char, olsson2007, elliptic, geometric)
+  BETTER_ENUM(ModelType,
+              char,
+              // hyperbolic reinitialization (Olsson et al., 2007)
+              olsson2007,
+              // elliptic reinitialization (Adams et al., 2019)
+              elliptic,
+              // geometric signed-distance solver
+              geometric,
+              // L2 projection of the closest-point signed distance to the zero level set
+              geometric_projection)
 
   BETTER_ENUM(InterfaceConstraintType,
               char,
@@ -72,6 +81,43 @@ namespace MeltPoolDG::LevelSet
 
     void
     add_parameters(dealii::ParameterHandler &prm);
+  };
+
+  /**
+   * @brief Parameters of the geometric projection reinitialization.
+   *
+   * @tparam number Floating-point type.
+   */
+  template <typename number>
+  struct ReinitializationGeometricProjectionData
+  {
+    /// Maximum number of Newton iterations of the closest-point search per cut cell.
+    unsigned int max_newton_iterations = 20;
+
+    /// Tolerance of the Newton update of the closest point, in unit coordinates of the cell
+    /// (i.e., relative to the cell size).
+    number newton_tolerance = 1.e-10;
+
+    /**
+     * @brief Add the parameters to the ParameterHandler in the subsection "geometric projection".
+     *
+     * @param prm The ParameterHandler to which the parameters are added.
+     */
+    void
+    add_parameters(dealii::ParameterHandler &prm);
+
+    /**
+     * @brief Check the parameters.
+     *
+     * @param fe Finite element data of the level set.
+     * @param linear_solver Parameters of the linear solver of the projection.
+     *
+     * @throws If the finite element is not FE_Q, if the linear solver is not matrix-free or uses a
+     * preconditioner, or if the Newton tolerance is not positive.
+     */
+    void
+    check_input_parameters(const FiniteElementData        &fe,
+                           const LinearSolverData<number> &linear_solver) const;
   };
 
 
@@ -160,6 +206,8 @@ namespace MeltPoolDG::LevelSet
     ReinitializationHyperbolicData<number> hyperbolic;
 
     ReinitializationGeometricData<number> geometric;
+
+    ReinitializationGeometricProjectionData<number> geometric_projection;
 
     struct InterfaceThickness
     {

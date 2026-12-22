@@ -185,9 +185,14 @@ namespace MeltPoolDG::Simulation::ReinitCircle
   /**
    * @brief A specific reinitialization simulation setup for a hyperrectangular domain with a
    * hyperspherical zero level-set isosurface with an initially distorted level-set.
+   *
+   * @tparam CaseClass Base simulation case class of the application. This allows to instantiate
+   * the case in several applications.
    */
-  template <int dim, typename number>
-  class SimulationReinit : public LevelSet::ReinitializationCase<dim, number>
+  template <int dim,
+            typename number,
+            typename CaseClass = LevelSet::ReinitializationCase<dim, number>>
+  class SimulationReinit : public CaseClass
   {
   public:
     /**
@@ -199,7 +204,7 @@ namespace MeltPoolDG::Simulation::ReinitCircle
      * @note This simulation case works for dim={1,2,3}.
      */
     SimulationReinit(std::string parameter_file, const MPI_Comm mpi_communicator)
-      : LevelSet::ReinitializationCase<dim, number>(parameter_file, mpi_communicator)
+      : CaseClass(parameter_file, mpi_communicator)
     {}
 
     /**
