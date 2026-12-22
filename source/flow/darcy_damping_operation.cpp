@@ -115,8 +115,8 @@ namespace MeltPoolDG::Flow
              dealii::ExcInternalError());
 
     FECellIntegrator<dim, 1, number>                  heaviside_eval(matrix_free,
-                                                    ls_hanging_nodes_dof_idx,
-                                                    flow_quad_idx);
+                                                                     ls_hanging_nodes_dof_idx,
+                                                                     flow_quad_idx);
     std::unique_ptr<FECellIntegrator<dim, 1, number>> interface_temperature_eval;
     if (interface_temperature)
       {

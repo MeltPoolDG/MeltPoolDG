@@ -725,8 +725,8 @@ CellListParticleHandler<dim, number, ObstacleType>::sort_particles_into_subdomai
             {
               auto child_indices = received_data.cell_id.get_child_indices();
               auto new_cell_id   = dealii::CellId(received_data.cell_id.get_coarse_cell_id(),
-                                                child_indices.size() - 1,
-                                                child_indices.data());
+                                                  child_indices.size() - 1,
+                                                  child_indices.data());
               cell = obstacle_handler.get_triangulation().create_cell_iterator(new_cell_id);
             }
 

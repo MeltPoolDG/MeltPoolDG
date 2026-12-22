@@ -429,7 +429,7 @@ namespace MeltPoolDG::LevelSet
             !level_set_operation->get_level_set_as_heaviside().has_ghost_elements();
           if (hs_update_ghosts)
             level_set_operation->get_level_set_as_heaviside().update_ghost_values();
-          FEValues<dim>       ls_values(scratch_data->get_mapping(),
+          FEValues<dim> ls_values(scratch_data->get_mapping(),
                                   scratch_data->get_fe(ls_dof_idx),
                                   Quadrature<dim>(
                                     scratch_data->get_fe(ls_dof_idx).get_unit_support_points()),

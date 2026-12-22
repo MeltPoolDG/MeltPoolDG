@@ -450,10 +450,8 @@ namespace MeltPoolDG
   };
 
   template <typename ParametersType,
-            template <int, typename>
-            class CaseType,
-            template <int, typename>
-            class ApplicationType>
+            template <int, typename> class CaseType,
+            template <int, typename> class ApplicationType>
   void
   run_simulation(const std::string &parameter_file, const MPI_Comm mpi_communicator)
   {
@@ -560,10 +558,8 @@ namespace MeltPoolDG
   }
 
   template <typename Parameters,
-            template <int, typename>
-            class Case,
-            template <int, typename>
-            class Application>
+            template <int, typename> class Case,
+            template <int, typename> class Application>
   void
   default_main(int argc, char *argv[], MPI_Comm mpi_comm)
   {

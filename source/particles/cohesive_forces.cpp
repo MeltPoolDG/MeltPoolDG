@@ -70,7 +70,7 @@ namespace MeltPoolDG
     normal_vector         = (other.get_location() - self.get_location()) / distance;
 
     normal_distance  = distance - (self.get_property(ObstacleType::Properties::radius) +
-                                  other.get_property(ObstacleType::Properties::radius));
+                                   other.get_property(ObstacleType::Properties::radius));
     effective_radius = (self.get_property(ObstacleType::Properties::radius) *
                         other.get_property(ObstacleType::Properties::radius)) /
                        (self.get_property(ObstacleType::Properties::radius) +

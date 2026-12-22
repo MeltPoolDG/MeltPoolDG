@@ -424,7 +424,7 @@ protected:
 
           const unsigned int cell_index     = cell_batch * n_lanes + lane;
           const bool         is_intersected = mesh_classifier.location_to_level_set(cell) ==
-                                      dealii::NonMatching::LocationToLevelSet::intersected;
+                                              dealii::NonMatching::LocationToLevelSet::intersected;
           n_cells += is_intersected;
 
           const auto expected = [&](const Part part) {

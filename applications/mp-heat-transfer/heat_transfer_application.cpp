@@ -191,8 +191,8 @@ namespace MeltPoolDG::Heat
     VectorType *velocity_ptr     = nullptr;
     VectorType *velocity_old_ptr = nullptr;
     velocity_field_function      = simulation_case->get_field_function("prescribed_velocity",
-                                                                  "heat_transfer",
-                                                                  true /*is_optional*/);
+                                                                       "heat_transfer",
+                                                                       true /*is_optional*/);
     if (velocity_field_function)
       {
         velocity_hist.resize(param.heat.operator_type == TwoPhaseOperatorType::cut ? 2 : 1);

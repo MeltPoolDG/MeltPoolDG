@@ -645,7 +645,7 @@ namespace MeltPoolDG::Multiphase
         else if (active_fe_index == CutUtil::CellCategory::intersected)
           {
             // liquid phase (inside)
-            FECellIntegrator<dim, 1, number>                        phi(matrix_free,
+            FECellIntegrator<dim, 1, number> phi(matrix_free,
                                                  multiphase_scratch_data.dof_idx,
                                                  multiphase_scratch_data.quad_idx,
                                                  0,
@@ -655,7 +655,7 @@ namespace MeltPoolDG::Multiphase
             compute_min_density_intersected(phi, fe_point_eval, cell, min_density_liquid);
 
             // gas phase (outside)
-            FECellIntegrator<dim, 1, number>                        phi_outside(matrix_free,
+            FECellIntegrator<dim, 1, number> phi_outside(matrix_free,
                                                          multiphase_scratch_data.dof_idx,
                                                          multiphase_scratch_data.quad_idx,
                                                          dim + 2,

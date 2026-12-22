@@ -116,9 +116,7 @@ namespace MeltPoolDG::SpeciesTransport
     effective_material_property(const ContainerType &species_material,
                                 number SpeciesMaterial::*property) const
       requires requires(int i) {
-        {
-          std::declval<const Derived>().mass_fraction(i)
-        } -> std::convertible_to<ValueType>;
+        { std::declval<const Derived>().mass_fraction(i) } -> std::convertible_to<ValueType>;
       }
     {
       ValueType result = 0.;

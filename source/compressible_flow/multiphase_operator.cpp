@@ -716,7 +716,7 @@ namespace MeltPoolDG::Multiphase
               create_face_integrator(false,
                                      CutUtil::CellCategory::intersected,
                                      first_component[CutUtil::Phase::liquid]);
-            auto                             eval_liquid_m = create_face_integrator(true,
+            auto eval_liquid_m = create_face_integrator(true,
                                                         CutUtil::CellCategory::liquid,
                                                         first_component[CutUtil::Phase::liquid]);
             process_bulk_face_range.template operator()<is_viscous_liquid>(
@@ -729,7 +729,7 @@ namespace MeltPoolDG::Multiphase
               create_face_integrator(true,
                                      CutUtil::CellCategory::intersected,
                                      first_component[CutUtil::Phase::liquid]);
-            auto                             eval_liquid_p = create_face_integrator(false,
+            auto eval_liquid_p = create_face_integrator(false,
                                                         CutUtil::CellCategory::liquid,
                                                         first_component[CutUtil::Phase::liquid]);
             process_bulk_face_range.template operator()<is_viscous_liquid>(
@@ -980,7 +980,7 @@ namespace MeltPoolDG::Multiphase
     switch (face_category.first)
       {
           case CutUtil::CellCategory::liquid: {
-            auto                             eval_liquid_m = create_face_integrator(true,
+            auto eval_liquid_m = create_face_integrator(true,
                                                         CutUtil::CellCategory::liquid,
                                                         first_component[CutUtil::Phase::liquid]);
             process_bulk_face_range.template operator()<is_viscous_liquid, false /*is_gas_phase*/>(
@@ -988,7 +988,7 @@ namespace MeltPoolDG::Multiphase
             break;
           }
           case CutUtil::CellCategory::gas: {
-            auto                             eval_gas_m = create_face_integrator(true,
+            auto eval_gas_m = create_face_integrator(true,
                                                      CutUtil::CellCategory::gas,
                                                      first_component[CutUtil::Phase::gas]);
             process_bulk_face_range.template operator()<is_viscous_gas, true /*is_gas_phase*/>(

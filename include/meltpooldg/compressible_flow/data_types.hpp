@@ -116,113 +116,63 @@ namespace MeltPoolDG::CompressibleFlow
 
   template <typename T>
   concept IsConservedView = requires(const T &view) {
-    {
-      view.density()
-    };
-    {
-      view.momentum(std::declval<unsigned int>())
-    };
-    {
-      view.total_energy()
-    };
+    { view.density() };
+    { view.momentum(std::declval<unsigned int>()) };
+    { view.total_energy() };
   };
 
   template <typename T>
   concept IsPrimitiveView = requires(const T &view) {
-    {
-      view.velocity(std::declval<unsigned int>())
-    };
-    {
-      view.pressure()
-    };
-    {
-      view.temperature()
-    };
+    { view.velocity(std::declval<unsigned int>()) };
+    { view.pressure() };
+    { view.temperature() };
   };
 
   template <typename T>
   concept IsMaterialView = requires(const T &view) {
-    {
-      view.dynamic_viscosity()
-    };
-    {
-      view.thermal_conductivity()
-    };
-    {
-      view.heat_capacity_ratio()
-    };
-    {
-      view.specific_gas_constant()
-    };
-    {
-      view.specific_isobaric_heat()
-    };
+    { view.dynamic_viscosity() };
+    { view.thermal_conductivity() };
+    { view.heat_capacity_ratio() };
+    { view.specific_gas_constant() };
+    { view.specific_isobaric_heat() };
   };
 
   template <typename T>
   concept IsValueView = requires(const T &view) {
-    {
-      view.density()
-    };
+    { view.density() };
 
-    {
-      view.momentum(std::declval<unsigned int>())
-    };
+    { view.momentum(std::declval<unsigned int>()) };
 
-    {
-      view.momentum()
-    };
+    { view.momentum() };
 
-    {
-      view.velocity(std::declval<unsigned int>())
-    };
+    { view.velocity(std::declval<unsigned int>()) };
 
-    {
-      view.velocity()
-    };
+    { view.velocity() };
 
-    {
-      view.total_energy()
-    };
+    { view.total_energy() };
   };
 
   template <typename T>
   concept IsGradientView = requires(const T &view) {
-    {
-      view.grad_density()
-    };
+    { view.grad_density() };
 
-    {
-      view.grad_momentum(std::declval<unsigned int>())
-    };
+    { view.grad_momentum(std::declval<unsigned int>()) };
 
-    {
-      view.grad_momentum()
-    };
+    { view.grad_momentum() };
 
-    {
-      view.grad_velocity(std::declval<unsigned int>())
-    };
+    { view.grad_velocity(std::declval<unsigned int>()) };
 
-    {
-      view.grad_velocity()
-    };
+    { view.grad_velocity() };
 
-    {
-      view.grad_total_energy()
-    };
+    { view.grad_total_energy() };
   };
 
   /// Concept that ensures that a given flux kernel type has the functionality to return a specified
   /// flux.
   template <typename T, typename StateType, typename FluxType>
   concept IsFluxKernel = requires(const T &kernel, const StateType &u) {
-    {
-      kernel.flux(u)
-    } -> std::same_as<FluxType>;
+    { kernel.flux(u) } -> std::same_as<FluxType>;
   } || requires(const T &kernel, const StateType &u, const StateType &grad_u) {
-    {
-      kernel.flux(u, grad_u)
-    } -> std::same_as<FluxType>;
+    { kernel.flux(u, grad_u) } -> std::same_as<FluxType>;
   };
 } // namespace MeltPoolDG::CompressibleFlow

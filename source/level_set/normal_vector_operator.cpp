@@ -164,8 +164,8 @@ namespace MeltPoolDG::LevelSet
                                                      this->dof_idx,
                                                      normal_quad_idx);
     FECellIntegrator<dim, 1, number>   level_set(scratch_data.get_matrix_free(),
-                                               ls_dof_idx,
-                                               normal_quad_idx);
+                                                 ls_dof_idx,
+                                                 normal_quad_idx);
 
     if (not normal_vector_data.compute_normalized_vector)
       {

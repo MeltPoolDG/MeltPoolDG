@@ -76,10 +76,10 @@ namespace MeltPoolDG::LevelSet
     AssertThrowZeroTimeIncrement(this->time_increment);
 
     FEValues<dim>      fe_values(scratch_data.get_mapping(),
-                            scratch_data.get_dof_handler(this->dof_idx).get_fe(),
-                            scratch_data.get_quadrature(reinit_quad_idx),
-                            update_values | update_gradients | update_quadrature_points |
-                              update_JxW_values);
+                                 scratch_data.get_dof_handler(this->dof_idx).get_fe(),
+                                 scratch_data.get_quadrature(reinit_quad_idx),
+                                 update_values | update_gradients | update_quadrature_points |
+                                   update_JxW_values);
     const unsigned int dofs_per_cell = scratch_data.get_n_dofs_per_cell(this->dof_idx);
 
     FullMatrix<number> cell_matrix(dofs_per_cell, dofs_per_cell);
@@ -554,9 +554,9 @@ namespace MeltPoolDG::LevelSet
     std::pair<unsigned int, unsigned int> face_range) const
   {
     FEFaceIntegrator<dim, 1, number>   delta_psi_face_eval(matrix_free,
-                                                         true /*is_interior_face*/,
-                                                         this->dof_idx,
-                                                         reinit_quad_idx);
+                                                           true /*is_interior_face*/,
+                                                           this->dof_idx,
+                                                           reinit_quad_idx);
     FEFaceIntegrator<dim, dim, number> normal_face_eval(matrix_free,
                                                         true /*is_interior_face*/,
                                                         normal_dof_idx,
@@ -592,9 +592,9 @@ namespace MeltPoolDG::LevelSet
     std::pair<unsigned int, unsigned int> face_range) const
   {
     FEFaceIntegrator<dim, 1, number>   face_eval(matrix_free,
-                                               true /*is_interior_face*/,
-                                               ls_dof_idx,
-                                               reinit_quad_idx);
+                                                 true /*is_interior_face*/,
+                                                 ls_dof_idx,
+                                                 reinit_quad_idx);
     FEFaceIntegrator<dim, dim, number> normal_face_eval(matrix_free,
                                                         true /*is_interior_face*/,
                                                         normal_dof_idx,

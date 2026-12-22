@@ -385,7 +385,7 @@ namespace MeltPoolDG::CompressibleFlow
     DofWriteView                                   w_p,
     const BoundaryConditionType                    bc_value_type)
   {
-    w_p.density()      = boundary_conditions.get_boundary_value(boundary_id,
+    w_p.density() = boundary_conditions.get_boundary_value(boundary_id,
                                                            bc_value_type,
                                                            q_point,
                                                            DirichletValueInterpretation::density);

@@ -201,9 +201,7 @@ namespace MeltPoolDG::Multiphase
                                       const InterfaceJump<number>        &j,
                                       InterfaceValueFlux<dim, number>    &v,
                                       InterfaceGradientFlux<dim, number> &g) {
-    {
-      c.add(s, j, v, g)
-    } -> std::same_as<void>;
+    { c.add(s, j, v, g) } -> std::same_as<void>;
   };
 
   /**
@@ -218,9 +216,7 @@ namespace MeltPoolDG::Multiphase
                                    const InterfaceState<dim, number> &s,
                                    const InterfaceJump<number>       &j,
                                    InterfaceValueFlux<dim, number>   &v) {
-    {
-      c.add(s, j, v)
-    } -> std::same_as<void>;
+    { c.add(s, j, v) } -> std::same_as<void>;
   };
 
   /**

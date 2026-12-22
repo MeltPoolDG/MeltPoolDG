@@ -208,8 +208,8 @@ namespace MeltPoolDG::Heat
     FECellIntegrator<dim, dim, number> vel_eval(matrix_free, vel_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_eval(matrix_free, ls_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_interpolated_eval(matrix_free,
-                                                                 heat_dof_idx,
-                                                                 heat_quad_idx);
+                                                                   heat_dof_idx,
+                                                                   heat_quad_idx);
     FECellIntegrator<dim, 1, number>   T_new_eval(matrix_free, heat_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   T_old_eval(matrix_free, heat_no_bc_dof_idx, heat_quad_idx);
 
@@ -306,8 +306,8 @@ namespace MeltPoolDG::Heat
     FECellIntegrator<dim, dim, number> vel_eval(matrix_free, vel_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_eval(matrix_free, ls_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_interpolated_eval(matrix_free,
-                                                                 heat_dof_idx,
-                                                                 heat_quad_idx);
+                                                                   heat_dof_idx,
+                                                                   heat_quad_idx);
     FECellIntegrator<dim, 1, number>   T_new_eval(matrix_free, heat_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   T_old_eval(matrix_free, heat_no_bc_dof_idx, heat_quad_idx);
     std::unique_ptr<FECellIntegrator<dim, 1, number>> mass_flux_eval;
@@ -401,13 +401,13 @@ namespace MeltPoolDG::Heat
     FECellIntegrator<dim, 1, number>   T_new_eval(matrix_free, heat_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   T_old_eval(matrix_free, heat_no_bc_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heat_source_eval(matrix_free,
-                                                      heat_no_bc_dof_idx,
-                                                      heat_quad_idx);
+                                                        heat_no_bc_dof_idx,
+                                                        heat_quad_idx);
     FECellIntegrator<dim, dim, number> vel_eval(matrix_free, vel_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_eval(matrix_free, ls_dof_idx, heat_quad_idx);
     FECellIntegrator<dim, 1, number>   heaviside_interpolated_eval(matrix_free,
-                                                                 heat_dof_idx,
-                                                                 heat_quad_idx);
+                                                                   heat_dof_idx,
+                                                                   heat_quad_idx);
 
     FECellIntegrator<dim, 1, number> *heaviside_eval_used = &heaviside_eval;
 
@@ -653,9 +653,9 @@ namespace MeltPoolDG::Heat
 
         // step 2: evaluate and fill rhs
         FEFaceIntegrator<dim, 1, number>                  T_eval(scratch_data.get_matrix_free(),
-                                                true /*is_interior_face*/,
-                                                heat_dof_idx,
-                                                heat_quad_idx);
+                                                                 true /*is_interior_face*/,
+                                                                 heat_dof_idx,
+                                                                 heat_quad_idx);
         std::unique_ptr<FEFaceIntegrator<dim, 1, number>> mass_flux_eval;
 
         if (evaporative_mass_flux)

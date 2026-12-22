@@ -214,9 +214,9 @@ namespace MeltPoolDG::AMR
     void
     serialize(Archive &ar, const unsigned int /*version*/)
     {
-      ar &center;
-      ar &inner_radius;
-      ar &outer_radius;
+      ar & center;
+      ar & inner_radius;
+      ar & outer_radius;
     }
 
   private:
