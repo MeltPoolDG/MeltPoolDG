@@ -31,6 +31,14 @@
      Do you introduce new test? Which features do you intend to test?
      How did you ensure that the solution works? -->
 
+# AI assistance
+<!-- Were AI tools (e.g. Copilot, ChatGPT, Claude) used to write code, tests,
+     documentation or this description, or to find the problem this PR fixes?
+     If yes, state which tool, what it was used for, and how you checked the
+     result. Trivial use (autocompletion, renaming, formatting) does not need
+     to be mentioned. If no, write "None".
+     See "AI contributions" in CONTRIBUTING.md. -->
+
 # Screenshots (if appropriate)
 <!-- Do you have any visual results from simulations that relate to this PR? -->
 
@@ -40,7 +48,8 @@
 - [ ] Code is formatted with format-all
 - [ ] Prefer a single commit with a meaningful commit message; if multiple commits are necessary, explain why in the PR description
 - [ ] Labels are applied
-- [ ] Co-Pilot review is requested
+- [ ] If AI tools were used, this is stated under "AI assistance", and I have read, reviewed and understood all changes and take full responsibility for them
+- [ ] Copilot review is requested
 - [ ] Reviews are requested
 - [ ] If this PR closes an issue or is related to a project, it is linked in the "Description" section
 - [ ] All in-code documentation related to this PR is up to date (Doxygen format)

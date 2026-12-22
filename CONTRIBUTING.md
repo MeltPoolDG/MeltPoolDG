@@ -42,10 +42,9 @@ This greatly helps the developers investigate and resolve the issue efficiently.
 
 ## AI contributions
 
-Only human beings can legally certify the **Developer Certificate of Origin**
-listed above. Hence, at the present time, we are not accepting contributions
-from autonomous AI agents. Patches may include source code created in part by an
-AI tool as long as they satisfy the DCO and
+Only human beings can take responsibility for a contribution. Hence, at the
+present time, we are not accepting contributions from autonomous AI agents.
+Patches may include source code created in part by an AI tool as long as
 
 1. The submitting author has personally read, reviewed, and understood the patch
    in its entirety.
